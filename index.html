@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprender Español - Fr. Edal</title>
+    <style>
+        :root { 
+            --primary: #2563eb; 
+            --secondary: #1e293b; 
+            --bg: #f8fafc; 
+            --white: #ffffff; 
+            --border: #e2e8f0;
+            --accent: #f59e0b;
+            --dark-red: #8b0000;
+            --sky-blue: #0ea5e9;
+            --number-text: #7c3aed; /* Purple for number words */
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            display: flex; 
+            color: var(--secondary); 
+        }
+        
+        /* Sidebar */
+        .sidebar { 
+            width: 260px; 
+            background: var(--secondary); 
+            color: white; 
+            height: 100vh; 
+            padding: 30px 20px; 
+            position: fixed; 
+            box-sizing: border-box;
+            z-index: 100;
+	    overflow-y: auto; 
+    	    scrollbar-width: thin;
+        }
+
+        .sidebar h2 { 
+            color: #38bdf8; 
+            font-size: 1.1rem; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .nav-item { 
+            padding: 12px 15px; 
+            border-radius: 8px; 
+            margin-bottom: 8px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            font-size: 0.95rem; 
+        }
+
+        .nav-item:hover { background: #334155; }
+        .nav-item.active { background: var(--primary); font-weight: bold; }
+
+        /* Main Area */
+        .main { 
+            margin-left: 260px; 
+            padding: 40px; 
+            width: calc(100% - 240px); 
+            box-sizing: border-box;
+        }
+
+        .section { display: none; width: 100%; }
+        .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Request: Dark Red Welcome Title */
+        .welcome-title { font-size: 2.2rem; margin-bottom: 10px; color: var(--dark-red); }
+        
+        h1 { font-size: 2.2rem; margin-bottom: 10px; color: var(--secondary); }
+        h2 { color: var(--primary); margin-top: 30px; }
+        .subtitle { color: #64748b; margin-bottom: 30px; font-size: 1.1rem; }
+
+        /* Box Styles */
+        .history-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Country Grid */
+        .country-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .country-card {
+            background: var(--white);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .flag { font-size: 1.5rem; margin-bottom: 5px; }
+
+        /* Grids */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+            gap: 15px; 
+        }
+
+        .card, .tile { 
+            background: var(--white); 
+            padding: 15px; 
+            border-radius: 12px; 
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        /* Request: Abecedario letters in Sky Blue */
+        .abc-letter { color: var(--sky-blue); margin: 0; font-size: 1.5rem; font-weight: bold; }
+        .abc-word { margin: 4px 0 0; color: var(--secondary); }
+
+        .tile h4 { margin: 0; color: var(--primary); font-size: 1.2rem; }
+        
+        /* Request: Numbers in words Big and Different Color */
+        .tile .num-text { 
+            margin: 8px 0 0; 
+            font-size: 1rem; 
+            color: var(--number-text); 
+            font-weight: bold; 
+            text-transform: capitalize;
+        }
+
+        /* Combinations */
+        .combo-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .combo-card { 
+            background: var(--white); 
+            padding: 25px; 
+            border-radius: 15px; 
+            border-left: 5px solid var(--accent); 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .combo-card h3 { margin: 0 0 12px 0; color: var(--secondary); font-size: 1.3rem; }
+        .combo-card .example { 
+            background: #fffbeb; 
+            padding: 10px; 
+            border-radius: 8px; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            color: #92400e; 
+            font-size: 0.9rem;
+            border: 1px dashed #f59e0b;
+        }
+
+        /* Pronouns */
+        .pronoun-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        .pronoun-table th, .pronoun-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pronoun-table th { background: var(--primary); color: white; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .pronoun-table tr:hover { background: #f1f5f9; }
+        .tag { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-left: 10px; }
+        .tag-m { background: #dbeafe; color: #1e40af; }
+        .tag-f { background: #fce7f3; color: #9d174d; }
+
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .section { padding: 15px !important; margin: 5px !important; width: auto !important; }
+    .print-grid { grid-template-columns: 1fr !important; } /* Pone las opciones de impresión una debajo de otra */
+    h1 { font-size: 1.8rem !important; }
+    button, .nav-btn { width: 100% !important; margin: 5px 0 !important; }
+    .sacred-box, .prayer-block { padding: 10px !important; }
+}
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+    <h2 style="color: white; padding: 0 20px; margin-bottom: 20px;">Aprender Español</h2>
+    <div class="nav-item active" onclick="showSection('inicio', this)">1. Inicio</div>
+    <div class="nav-item" onclick="showSection('abc', this)">2. Abecedario</div>
+    <div class="nav-item" onclick="showSection('combos', this)">3. Combinaciones</div>
+    <div class="nav-item" onclick="showSection('numbers', this)">4. Números</div>
+    <div class="nav-item" onclick="showSection('pronombres', this)">5. Pronombres</div>
+    <div class="nav-item" onclick="showSection('articulos', this)">6. Artículos</div>
+    <div class="nav-item" onclick="showSection('vocabulario', this)">7. Vocabulario</div>
+    <div class="nav-item" onclick="showSection('conjugacion', this)">8. Conjugación</div>
+    <div class="nav-item" onclick="showSection('tiempo', this)">9. El Tiempo</div>
+    <div class="nav-item" onclick="showSection('preguntas', this)">10. Adjetivos y Preguntas</div>
+    <div class="nav-item" onclick="showSection('preposiciones', this)">11. Preposiciones</div>
+    <div class="nav-item" onclick="showSection('frases', this)">12. Frases Comunes</div>
+    <div class="nav-item" onclick="showSection('tiempos', this)">13. Los Tiempos (Tenses)</div>
+    <div class="nav-item" onclick="showSection('irregulares', this)">14. Verbos Irregulares</div>
+    <div class="nav-item" onclick="showSection('hayque', this)">15. Hay Que</div>
+    <div class="nav-item" onclick="showSection('puedeque', this)">16. Puede que</div>
+    <div class="nav-item" onclick="showSection('conectores', this)">17. Conectores</div>
+    <div class="nav-item" onclick="showSection('santa misa', this)">18. La Santa Misa</div>
+    <div class="nav-item" onclick="showSection('oraciones', this)">19. Oraciones Básicas</div>
+    <div class="nav-item" onclick="showSection('guia_pastoral', this)">20. Guía Pastoral</div>
+    <div class="nav-item" style="border-top: 1px solid #334155; margin-top: 15px; color: #fbbf24;" onclick="showSection('print_console', this)">21. Centro de Impresión</div>
+    
+</div>
+
+    <div class="main">
+        <div id="inicio" class="section active">
+            <h1 class="welcome-title">Bienvenidos a las clases de español del Padre Edal</h1>
+            <h2>Historia del Español</h2>
+            <div class="history-box">
+                El español es una lengua romance que evolucionó del latín vulgar hablado en la península ibérica tras la caída del Imperio Romano. 
+                A lo largo de los siglos, recibió influencias del árabe durante la época de Al-Ándalus y de lenguas indígenas americanas tras el año 1492. 
+                Hoy es regulado por la Real Academia Española y se ha expandido globalmente como una de las lenguas más ricas y diversas del mundo. 
+            </div>
+            <h2>Países Hispanohablantes</h2>
+            <div class="country-grid" id="country-list"></div>
+            <h2>¿Por qué aprender español?</h2>
+            <div class="history-box" style="border-left-color: var(--accent);">
+                Aprender español abre las puertas a una de las comunidades más grandes del mundo con más de 500 millones de hablantes nativos. 
+                Es una herramienta esencial para los negocios internacionales, el turismo y el acceso a una cultura inmensa en literatura, cine y música. 
+            </div>
+        </div>
+
+        <div id="abc" class="section">
+            <h1>El Abecedario</h1>
+            <p class="subtitle">Letras y ejemplos esenciales de vocabulario.</p>
+            <div class="grid" id="abc-grid"></div>
+        </div>
+
+        <div id="combos" class="section">
+            <h1>Combinaciones Especiales</h1>
+            <p class="subtitle">Reglas de fonética que debes conocer.</p>
+            <div class="combo-grid" id="combo-grid"></div>
+        </div>
+
+        <div id="numbers" class="section">
+            <h1>Números 1-100</h1>
+            <p class="subtitle">Mosaico completo de números en español.</p>
+            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));" id="num-grid"></div>
+        </div>
+
+	<div id="pronombres" class="section">
+            <h1>Pronombres Personales</h1>
+            <p class="subtitle">Sujetos principales para formar tus primeras frases.</p>
+            <table class="pronoun-table">
+                <thead>
+                    <tr>
+                        <th>Persona</th>
+                        <th>Español</th>
+                        <th>Inglés</th>
+                        <th>Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1ª Sing.</td><td><strong>Yo</strong></td><td>I</td><td>-</td></tr>
+                    <tr><td>2ª Sing.</td><td><strong>Tú</strong></td><td>You (Informal)</td><td>Amigos y familia</td></tr>
+                    <tr><td>2ª Sing.</td><td><strong>Usted</strong></td><td>You (Formal)</td><td>Respeto y cortesía</td></tr>
+                    <tr><td>3ª Sing.</td><td><strong>Él / Ella</strong></td><td>He / She</td><td><span class="tag tag-m">Masculino</span> <span class="tag tag-f">Femenino</span></td></tr>
+                    <tr><td>1ª Plural</td><td><strong>Nosotros / Nosotras</strong></td><td>We</td><td><span class="tag tag-m">M</span> <span class="tag tag-f">F</span></td></tr>
+                    <tr><td>2ª Plural</td><td><strong>Ustedes</strong></td><td>You all</td><td>Latinoamérica</td></tr>
+                    <tr><td>2ª Plural</td><td><strong>Vosotros / Vosotras</strong></td><td>You all (Informal)</td><td>España</td></tr>
+                    <tr><td>3ª Plural</td><td><strong>Ellos / Ellas</strong></td><td>They</td><td><span class="tag tag-m">M</span> <span class="tag tag-f">F</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+<div id="articulos" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">5. Los Artículos</h1>
+    
+    <div style="margin-bottom: 50px;">
+        <h2 style="color: var(--primary); font-size: 1.8rem;">I. Definite Articles (Artículos Definidos)</h2>
+        <p style="font-size: 1.2rem;">These are used when you are talking about a <b>specific</b> thing (The).</p>
+        
+        <table style="width: 100%; border-collapse: collapse; font-size: 1.3rem; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f8fafc; border-bottom: 3px solid var(--primary);">
+                    <th style="padding: 15px; text-align: left;">Gender</th>
+                    <th style="padding: 15px; text-align: left;">Singular (The)</th>
+                    <th style="padding: 15px; text-align: left;">Plural (The)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 20px;"><b>Masculine</b></td>
+                    <td style="padding: 20px;"><span style="color: #2563eb; font-weight: bold;">El</span> <br><small style="color: #64748b;">(El libro)</small></td>
+                    <td style="padding: 20px;"><span style="color: #2563eb; font-weight: bold;">Los</span> <br><small style="color: #64748b;">(Los libros)</small></td>
+                </tr>
+                <tr>
+                    <td style="padding: 20px;"><b>Feminine</b></td>
+                    <td style="padding: 20px;"><span style="color: #db2777; font-weight: bold;">La</span> <br><small style="color: #64748b;">(La mesa)</small></td>
+                    <td style="padding: 20px;"><span style="color: #db2777; font-weight: bold;">Las</span> <br><small style="color: #64748b;">(Las mesas)</small></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-bottom: 50px;">
+        <h2 style="color: var(--accent); font-size: 1.8rem;">II. Indefinite Articles (Artículos Indefinitivos)</h2>
+        <p style="font-size: 1.2rem;">These are used when you are talking about <b>any</b> thing (A / An / Some).</p>
+        
+        <table style="width: 100%; border-collapse: collapse; font-size: 1.3rem; margin-top: 15px;">
+            <thead>
+                <tr style="background: #f8fafc; border-bottom: 3px solid var(--accent);">
+                    <th style="padding: 15px; text-align: left;">Gender</th>
+                    <th style="padding: 15px; text-align: left;">Singular (A / An)</th>
+                    <th style="padding: 15px; text-align: left;">Plural (Some)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 20px;"><b>Masculine</b></td>
+                    <td style="padding: 20px;"><span style="color: #2563eb; font-weight: bold;">Un</span> <br><small style="color: #64748b;">(Un perro)</small></td>
+                    <td style="padding: 20px;"><span style="color: #2563eb; font-weight: bold;">Unos</span> <br><small style="color: #64748b;">(Unos perros)</small></td>
+                </tr>
+                <tr>
+                    <td style="padding: 20px;"><b>Feminine</b></td>
+                    <td style="padding: 20px;"><span style="color: #db2777; font-weight: bold;">Una</span> <br><small style="color: #64748b;">(Una gata)</small></td>
+                    <td style="padding: 20px;"><span style="color: #db2777; font-weight: bold;">Unas</span> <br><small style="color: #64748b;">(Unas gatas)</small></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="background: #fff; border: 2px dashed #cbd5e1; padding: 25px; border-radius: 15px;">
+        <h3 style="margin-top: 0; color: var(--dark-red); font-size: 1.5rem;">Church Context Examples:</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; font-size: 1.2rem;">
+            <div>• <b>El</b> Sacerdote <small>(The Priest)</small></div>
+            <div>• <b>Un</b> Sacerdote <small>(A Priest)</small></div>
+            <div>• <b>La</b> Iglesia <small>(The Church)</small></div>
+            <div>• <b>Una</b> Iglesia <small>(A Church)</small></div>
+            <div>• <b>Los</b> Santos <small>(The Saints)</small></div>
+            <div>• <b>Unas</b> Oraciones <small>(Some Prayers)</small></div>
+        </div>
+    </div>
+</div>
+        
+	<div id="vocabulario" class="section">
+    <h1>Vocabulario General</h1>
+    <p class="subtitle">Explora categorías esenciales y grupos de verbos.</p>
+    <div class="vocab-container" style="display: grid; grid-template-columns: 250px 1fr; gap: 30px;">
+        <div class="vocab-menu" id="v-menu" style="background: white; border-radius: 12px; padding: 15px; border: 1px solid var(--border); height: fit-content;"></div>
+        
+        <div class="vocab-content">
+            <h2 id="v-title" style="margin-top:0; color: var(--primary);">Selecciona una categoría</h2>
+            <div class="word-list" id="v-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="conjugacion" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">8. Conjugación de Verbos</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">Compare how the endings change for each group and the 5 essential irregular verbs.</p>
+
+    <h2 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 15px;">I. The Big Three (-AR, -ER, -IR)</h2>
+    <table style="width: 100%; border-collapse: collapse; font-size: 1.2rem; margin-bottom: 50px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background: #334155; color: white;">
+                <th style="padding: 15px; border: 1px solid #ddd;">Persona</th>
+                <th style="padding: 15px; border: 1px solid #ddd; background: #ef4444;">-AR (Habl-ar)</th>
+                <th style="padding: 15px; border: 1px solid #ddd; background: #3b82f6;">-ER (Com-er)</th>
+                <th style="padding: 15px; border: 1px solid #ddd; background: #10b981;">-IR (Viv-ir)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Yo</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-o</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-o</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-o</b></td>
+            </tr>
+            <tr style="background: #f8fafc;">
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Tú</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-as</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-es</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-es</b></td>
+            </tr>
+            <tr>
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Él / Ella / Ud.</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-a</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-e</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-e</b></td>
+            </tr>
+            <tr style="background: #f8fafc;">
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Nosotros</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-amos</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-emos</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-imos</b></td>
+            </tr>
+            <tr>
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Vosotros</b> <small>(Spain)</small></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-áis</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-éis</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-ís</b></td>
+            </tr>
+            <tr style="background: #f8fafc;">
+                <td style="padding: 15px; border: 1px solid #ddd;"><b>Ustedes / Ellos</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Habl<b style="color:#ef4444;">-an</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Com<b style="color:#3b82f6;">-en</b></td>
+                <td style="padding: 15px; border: 1px solid #ddd;">Viv<b style="color:#10b981;">-en</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 style="color: var(--accent); font-size: 1.8rem; margin-bottom: 15px;">II. The Essential 5 (Irregulars)</h2>
+    <table style="width: 100%; border-collapse: collapse; font-size: 1.1rem; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background: #c2410c; color: white;">
+                <th style="padding: 15px; border: 1px solid #ddd;">Persona</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">SER (To be)</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">ESTAR (To be)</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">IR (To go)</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">TENER (Have)</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">HACER (Do)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Yo</b></td>
+                <td style="padding: 12px; border: 1px solid #ddd; color: #c2410c; font-weight: bold;">soy</td>
+                <td style="padding: 12px; border: 1px solid #ddd; color: #c2410c; font-weight: bold;">estoy</td>
+                <td style="padding: 12px; border: 1px solid #ddd; color: #c2410c; font-weight: bold;">voy</td>
+                <td style="padding: 12px; border: 1px solid #ddd; color: #c2410c; font-weight: bold;">tengo</td>
+                <td style="padding: 12px; border: 1px solid #ddd; color: #c2410c; font-weight: bold;">hago</td>
+            </tr>
+            <tr style="background: #fff7ed;">
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Tú</b></td>
+                <td>eres</td>
+                <td>estás</td>
+                <td>vas</td>
+                <td>tienes</td>
+                <td>haces</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Él / Ella</b></td>
+                <td>es</td>
+                <td>está</td>
+                <td>va</td>
+                <td>tiene</td>
+                <td>hace</td>
+            </tr>
+            <tr style="background: #fff7ed;">
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Nosotros</b></td>
+                <td>somos</td>
+                <td>estamos</td>
+                <td>vamos</td>
+                <td>tenemos</td>
+                <td>hacemos</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Vosotros</b></td>
+                <td>sois</td>
+                <td>estáis</td>
+                <td>vais</td>
+                <td>tenéis</td>
+                <td>hacéis</td>
+            </tr>
+            <tr style="background: #fff7ed;">
+                <td style="padding: 12px; border: 1px solid #ddd;"><b>Ustedes</b></td>
+                <td>son</td>
+                <td>están</td>
+                <td>van</td>
+                <td>tienen</td>
+                <td>hacen</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+	<div id="tiempo" class="section">
+    <h1 style="color: #b91c1c; font-size: 2.8rem; margin-bottom: 10px;">09. El Tiempo y El Calendario</h1>
+    <p style="font-size: 1.3rem; color: #475569; margin-bottom: 30px;">Essential markers for time, dates, and weather.</p>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 12px; overflow: hidden; background: white;">
+        <div style="background: #e0f2fe; color: #0369a1; padding: 18px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.1rem;">
+            I. Referencias Temporales (Time Anchors)
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 1.2rem;">
+            <thead>
+                <tr style="background: #f8fafc;">
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0; width: 25%;">Spanish</th>
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0; width: 25%;">English</th>
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0; width: 25%;">Spanish</th>
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0; width: 25%;">English</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hoy</b></td><td>Today</td><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Mañana</b></td><td>Tomorrow</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Ayer</b></td><td>Yesterday</td><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Pasado mañana</b></td><td>Day after tomorrow</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Anteayer</b></td><td>Day before yesterday</td><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>La semana pasada</b></td><td>Last week</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>El día</b></td><td>The day</td><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>El año</b></td><td>The year</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>El mes</b></td><td>The month</td><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Anoche</b></td><td>Last night</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: white;">
+        <div style="background: #f1f5f9; color: #334155; padding: 18px; font-weight: bold; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 1.1rem;">
+            II. Días y Meses (Calendar)
+        </div>
+        <div style="padding: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+            <div style="background: #f0fdf4; padding: 20px; border-radius: 12px; border: 1px solid #dcfce7;">
+                <h4 style="margin-top: 0; color: #166534; border-bottom: 2px solid #bbf7d0; padding-bottom: 10px; font-size: 1.4rem;">Los Días de la Semana</h4>
+                <ul style="list-style: none; padding: 0; line-height: 2; font-size: 1.25rem; color: #166534;">
+                    <li><b>Lunes</b> — Monday</li>
+                    <li><b>Martes</b> — Tuesday</li>
+                    <li><b>Miércoles</b> — Wednesday</li>
+                    <li><b>Jueves</b> — Thursday</li>
+                    <li><b>Viernes</b> — Friday</li>
+                    <li><b style="color: #c026d3;">Sábado</b> — Saturday</li>
+                    <li><b style="color: #c026d3;">Domingo</b> — Sunday</li>
+                </ul>
+            </div>
+            <div style="background: #fffbeb; padding: 20px; border-radius: 12px; border: 1px solid #fef3c7;">
+                <h4 style="margin-top: 0; color: #92400e; border-bottom: 2px solid #fde68a; padding-bottom: 10px; font-size: 1.4rem;">Los Meses del Año</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 1.15rem; line-height: 1.8; color: #92400e;">
+                    <div><b>Enero</b> (Jan)</div><div><b>Febrero</b> (Feb)</div>
+                    <div><b>Marzo</b> (Mar)</div><div><b>Abril</b> (Apr)</div>
+                    <div><b>Mayo</b> (May)</div><div><b>Junio</b> (Jun)</div>
+                    <div><b>Julio</b> (Jul)</div><div><b>Agosto</b> (Aug)</div>
+                    <div><b>Septiembre</b> (Sep)</div><div><b>Octubre</b> (Oct)</div>
+                    <div><b>Noviembre</b> (Nov)</div><div><b>Diciembre</b> (Dec)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 12px; overflow: hidden; background: white;">
+        <div style="background: #e0f2fe; color: #0369a1; padding: 18px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.1rem;">
+            III. La Hora (Telling Time)
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 1.25rem;">
+            <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9; width: 50%;"><b>¿Qué hora es?</b></td><td>What time is it?</td></tr>
+            <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿A qué hora es la misa?</b></td><td>What time is the Mass?</td></tr>
+            <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Es la una en punto.</b></td><td>It is 1:00 sharp.</td></tr>
+            <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Son las ocho y media.</b></td><td>It is 8:30.</td></tr>
+            <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Son las diez y cuarto.</b></td><td>It is 10:15.</td></tr>
+        </table>
+    </div>
+
+    <div style="border: 1px solid #bae6fd; border-radius: 12px; overflow: hidden; background: white; margin-bottom: 30px;">
+        <div style="background: #e0f2fe; color: #0369a1; padding: 18px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.1rem;">
+            IV. El Clima (Weather Expressions)
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 1.2rem;">
+            <thead>
+                <tr style="background: #f8fafc;">
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0;">Conversation / Question</th>
+                    <th style="padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0;">English Meaning</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿Cómo está el tiempo hoy?</b></td><td>How is the weather today?</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿Hace mucho calor afuera?</b></td><td>Is it very hot outside?</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿Cree que va a llover esta tarde?</b></td><td>Do you think it will rain this afternoon?</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿Tiene usted frío, abuelo?</b></td><td>Are you cold, grandfather?</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¿Está nublado o está despejado?</b></td><td>Is it cloudy or clear?</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hace un viento muy fuerte.</b></td><td>It is very windy.</td></tr>
+                <tr><td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>¡Qué lindo día hace!</b></td><td>What a beautiful day it is!</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="preguntas" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">10. Adjetivos y Preguntas</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">Describe your world, ask for information, and express your emotions.</p>
+
+    <h2 style="color: var(--primary); font-size: 1.8rem; border-left: 5px solid var(--primary); padding-left: 15px; margin-bottom: 20px;">I. Adjetivos Comunes (Common Adjectives)</h2>
+    <div style="background: #f1f5f9; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #cbd5e1;">
+        <b>The Rule:</b> Adjectives go <u>after</u> the noun and must match its gender.
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 1.1rem; margin-bottom: 50px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background: #334155; color: white;">
+                <th style="padding: 12px; border: 1px solid #ddd;">Masculine (-o)</th>
+                <th style="padding: 12px; border: 1px solid #ddd;">Feminine (-a)</th>
+                <th style="padding: 12px; border: 1px solid #ddd;">English Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Bueno</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Buena</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Good</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Malo</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Mala</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Bad</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Grande</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Grande</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Big</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Pequeño</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Pequeña</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Small</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Hermoso</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Hermosa</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Beautiful</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Limpio</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Limpia</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Clean</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Sucio</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Sucia</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Dirty</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Nuevo</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Nueva</td><td style="padding: 8px 12px; border: 1px solid #ddd;">New</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Viejo</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Vieja</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Old</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Feliz</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Feliz</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Happy</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Triste</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Triste</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Sad</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Caro</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Cara</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Expensive</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Barato</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Barata</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Cheap</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Rápido</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Rápida</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Fast</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Lento</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Lenta</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Slow</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Fácil</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Fácil</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Easy</td></tr>
+            <tr><td style="padding: 8px 12px; border: 1px solid #ddd;"><b>Difícil</b></td><td style="padding: 8px 12px; border: 1px solid #ddd;">Difícil</td><td style="padding: 8px 12px; border: 1px solid #ddd;">Difficult</td></tr>
+        </tbody>
+    </table>
+
+    <h2 style="color: var(--accent); font-size: 1.8rem; border-left: 5px solid var(--accent); padding-left: 15px; margin-bottom: 20px;">II. Palabras de Pregunta (Question Words)</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 50px;">
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Qué?</b> <small>What?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Quién?</b> <small>Who?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Dónde?</b> <small>Where?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Cuándo?</b> <small>When?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Cómo?</b> <small>How?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Por qué?</b> <small>Why?</small></div>
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;"><b>¿Cuánto?</b> <small>How much?</small></div>
+    </div>
+
+    <h2 style="color: #8b5cf6; font-size: 1.8rem; border-left: 5px solid #8b5cf6; padding-left: 15px; margin-bottom: 20px;">III. ¡Exclamaciones! (Exclamations)</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 15px;">Use <b>¡Qué!</b> + Adjective to show emotion. Notice the opening <b>¡</b> mark.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué grande!</b><br><small>How big!</small></div>
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué hermoso!</b><br><small>How beautiful!</small></div>
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué bien!</b><br><small>How great!</small></div>
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué lástima!</b><br><small>What a shame!</small></div>
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué rico!</b><br><small>How delicious!</small></div>
+        <div style="background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 10px; text-align: center;"><b style="color: #6d28d9;">¡Qué calor!</b><br><small>How hot!</small></div>
+    </div>
+</div>
+
+<div id="preposiciones" class="section">
+    <h1 style="color: #b91c1c; font-size: 2.8rem; margin-bottom: 10px;">11. Las Preposiciones (The Glue)</h1>
+    <p style="font-size: 1.3rem; color: #475569; margin-bottom: 30px;">Every connection needs a bridge. Use these tables to see exactly how to use them.</p>
+
+    <div style="margin-bottom: 40px; border: 1px solid #e2e8f0; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f8fafc; color: #1e293b; padding: 18px; font-weight: bold; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 1.1rem;">
+            I. The Basics (Movement, Origin, Location)
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8f0; background: #f1f5f9; text-align: left;">
+                        <th style="padding: 12px;">Meaning</th>
+                        <th style="padding: 12px;">Use...</th>
+                        <th style="padding: 12px;">Spanish Example</th>
+                        <th style="padding: 12px;">English Translation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;">To / At</td>
+                        <td style="padding: 12px;"><b>A</b></td>
+                        <td style="padding: 12px;">Voy <b>a</b> la playa.</td>
+                        <td style="padding: 12px;">I am going <b>to</b> the beach.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;">Of / From</td>
+                        <td style="padding: 12px;"><b>De</b></td>
+                        <td style="padding: 12px;">Vengo <b>de</b> la casa.</td>
+                        <td style="padding: 12px;">I come <b>from</b> the house.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;">In / On / At</td>
+                        <td style="padding: 12px;"><b>En</b></td>
+                        <td style="padding: 12px;">Ella está <b>en</b> el cine.</td>
+                        <td style="padding: 12px;">She is <b>at</b> the cinema.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #dbeafe; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #eff6ff; color: #1e40af; padding: 18px; font-weight: bold; border-bottom: 1px solid #dbeafe; text-transform: uppercase; font-size: 1.1rem;">
+            II. Cause, Purpose & Intent
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; width: 25%;"><b>Por</b> (Cause)</td>
+                        <td style="padding: 12px;"><i>Gracias <b>por</b> la ayuda.</i></td>
+                        <td style="padding: 12px;">Thank you <b>for</b> the help.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Para</b> (Recipient)</td>
+                        <td style="padding: 12px;"><i>Este regalo es <b>para</b> ti.</i></td>
+                        <td style="padding: 12px;">This gift is <b>for</b> you.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Para</b> (Purpose)</td>
+                        <td style="padding: 12px;"><i>Corro <b>para</b> estar sano.</i></td>
+                        <td style="padding: 12px;">I run <b>in order to</b> be healthy.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Para que</b> (So that)</td>
+                        <td style="padding: 12px;"><i>Te llamo <b>para que</b> sepas.</i></td>
+                        <td style="padding: 12px;">I call you <b>so that</b> you know.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #e2e8f0; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f8fafc; color: #1e293b; padding: 18px; font-weight: bold; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 1.1rem;">
+            III. Relationships (Time & Position)
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; width: 20%;"><b>Desde</b></td>
+                        <td style="padding: 12px;">Trabajo <b>desde</b> las ocho.</td>
+                        <td style="padding: 12px;">I work <b>since</b> eight o'clock.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Hacia</b></td>
+                        <td style="padding: 12px;">Él camina <b>hacia</b> el mar.</td>
+                        <td style="padding: 12px;">He walks <b>toward</b> the sea.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Hasta</b></td>
+                        <td style="padding: 12px;">Estaré aquí <b>hasta</b> mañana.</td>
+                        <td style="padding: 12px;">I will be here <b>until</b> tomorrow.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Entre</b></td>
+                        <td style="padding: 12px;">Hay un gato <b>entre</b> los carros.</td>
+                        <td style="padding: 12px;">There is a cat <b>between</b> the cars.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Con</b></td>
+                        <td style="padding: 12px;">Voy <b>con</b> mi madre.</td>
+                        <td style="padding: 12px;">I am going <b>with</b> my mother.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Sin</b></td>
+                        <td style="padding: 12px;">Quiero agua <b>sin</b> hielo.</td>
+                        <td style="padding: 12px;">I want water <b>without</b> ice.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Sobre</b></td>
+                        <td style="padding: 12px;">Hablamos <b>sobre</b> el clima.</td>
+                        <td style="padding: 12px;">We speak <b>about</b> the weather.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>Contra</b></td>
+                        <td style="padding: 12px;">La silla está <b>contra</b> la pared.</td>
+                        <td style="padding: 12px;">The chair is <b>against</b> the wall.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 20px; border: 1px solid #fef3c7; border-radius: 15px; overflow: hidden; background: #fffbeb;">
+        <div style="background: #fef3c7; color: #92400e; padding: 18px; font-weight: bold; border-bottom: 1px solid #fde68a; text-transform: uppercase; font-size: 1.1rem;">
+            IV. Compound Positions (Always add "De")
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem; background: white; border-radius: 10px;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; font-weight: bold;">Detrás de</td>
+                        <td style="padding: 12px;">Behind</td>
+                        <td style="padding: 12px;">Él está <b>detrás de</b> la puerta.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; font-weight: bold;">Delante de</td>
+                        <td style="padding: 12px;">In front of</td>
+                        <td style="padding: 12px;">El coche está <b>delante de</b> casa.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; font-weight: bold;">Debajo de</td>
+                        <td style="padding: 12px;">Under</td>
+                        <td style="padding: 12px;">El perro duerme <b>debajo de</b> la mesa.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; font-weight: bold;">Encima de</td>
+                        <td style="padding: 12px;">On top of</td>
+                        <td style="padding: 12px;">El plato está <b>encima de</b> la mesa.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; font-weight: bold;">Cerca de</td>
+                        <td style="padding: 12px;">Near</td>
+                        <td style="padding: 12px;">Vivo <b>cerca de</b> la plaza.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; font-weight: bold;">Lejos de</td>
+                        <td style="padding: 12px;">Far from</td>
+                        <td style="padding: 12px;">El cine está <b>lejos de</b> aquí.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="frases" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">11. Frases Comunes y Cortesía</h1>
+    <p style="font-size: 1.2rem; margin-bottom: 30px;">Social survival and politeness. These phrases help you connect with the community.</p>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 1rem; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background: #1e293b; color: white;">
+                <th style="padding: 15px; border: 1px solid #ddd; width: 35%;">Spanish Phrase</th>
+                <th style="padding: 15px; border: 1px solid #ddd; width: 35%;">English Meaning</th>
+                <th style="padding: 15px; border: 1px solid #ddd; width: 30%;">Context</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background: #f1f5f9;"><td colspan="3" style="padding: 10px; font-weight: bold; color: #475569;">SALUDOS (GREETINGS)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¡Hola!</b></td><td style="padding: 12px; border: 1px solid #ddd;">Hello! / Hi!</td><td style="padding: 12px; border: 1px solid #ddd;">Anytime</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Buenos días</b></td><td style="padding: 12px; border: 1px solid #ddd;">Good morning</td><td style="padding: 12px; border: 1px solid #ddd;">Until 12:00 PM</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Buenas tardes</b></td><td style="padding: 12px; border: 1px solid #ddd;">Good afternoon</td><td style="padding: 12px; border: 1px solid #ddd;">12 PM to Sunset</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Buenas noches</b></td><td style="padding: 12px; border: 1px solid #ddd;">Good evening/night</td><td style="padding: 12px; border: 1px solid #ddd;">Evening / Bedtime</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Cómo estás?</b></td><td style="padding: 12px; border: 1px solid #ddd;">How are you?</td><td style="padding: 12px; border: 1px solid #ddd;">Informal (friend)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Cómo está usted?</b></td><td style="padding: 12px; border: 1px solid #ddd;">How are you?</td><td style="padding: 12px; border: 1px solid #ddd;">Formal (priest/elder)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Qué tal?</b></td><td style="padding: 12px; border: 1px solid #ddd;">What's up? / How's it going?</td><td style="padding: 12px; border: 1px solid #ddd;">Very casual</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Mucho gusto</b></td><td style="padding: 12px; border: 1px solid #ddd;">Pleased to meet you</td><td style="padding: 12px; border: 1px solid #ddd;">Meeting someone new</td></tr>
+
+            <tr style="background: #f1f5f9;"><td colspan="3" style="padding: 10px; font-weight: bold; color: #475569;">CORTESÍA (POLITENESS)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Por favor</b></td><td style="padding: 12px; border: 1px solid #ddd;">Please</td><td style="padding: 12px; border: 1px solid #ddd;">Essential</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Muchas gracias</b></td><td style="padding: 12px; border: 1px solid #ddd;">Thank you very much</td><td style="padding: 12px; border: 1px solid #ddd;">Gratitude</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>De nada</b></td><td style="padding: 12px; border: 1px solid #ddd;">You're welcome</td><td style="padding: 12px; border: 1px solid #ddd;">Response to thanks</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Perdón / Disculpe</b></td><td style="padding: 12px; border: 1px solid #ddd;">Excuse me / Sorry</td><td style="padding: 12px; border: 1px solid #ddd;">To get attention</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Lo siento</b></td><td style="padding: 12px; border: 1px solid #ddd;">I am sorry</td><td style="padding: 12px; border: 1px solid #ddd;">Apology for a mistake</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>No hay problema</b></td><td style="padding: 12px; border: 1px solid #ddd;">No problem</td><td style="padding: 12px; border: 1px solid #ddd;">Casual response</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Con permiso</b></td><td style="padding: 12px; border: 1px solid #ddd;">With your permission</td><td style="padding: 12px; border: 1px solid #ddd;">Passing through a crowd</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Está bien</b></td><td style="padding: 12px; border: 1px solid #ddd;">It's okay / All right</td><td style="padding: 12px; border: 1px solid #ddd;">Agreement</td></tr>
+
+            <tr style="background: #f1f5f9;"><td colspan="3" style="padding: 10px; font-weight: bold; color: #475569;">SUPERVIVENCIA (SURVIVAL)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>No entiendo</b></td><td style="padding: 12px; border: 1px solid #ddd;">I don't understand</td><td style="padding: 12px; border: 1px solid #ddd;">Very useful!</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Hable más despacio</b></td><td style="padding: 12px; border: 1px solid #ddd;">Speak slower</td><td style="padding: 12px; border: 1px solid #ddd;">Request</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Cómo se dice...?</b></td><td style="padding: 12px; border: 1px solid #ddd;">How do you say...?</td><td style="padding: 12px; border: 1px solid #ddd;">Asking for a word</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Qué significa...?</b></td><td style="padding: 12px; border: 1px solid #ddd;">What does ... mean?</td><td style="padding: 12px; border: 1px solid #ddd;">Translation help</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿Puede ayudarme?</b></td><td style="padding: 12px; border: 1px solid #ddd;">Can you help me?</td><td style="padding: 12px; border: 1px solid #ddd;">Asking for aid</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Tengo una pregunta</b></td><td style="padding: 12px; border: 1px solid #ddd;">I have a question</td><td style="padding: 12px; border: 1px solid #ddd;">In class</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>No sé</b></td><td style="padding: 12px; border: 1px solid #ddd;">I don't know</td><td style="padding: 12px; border: 1px solid #ddd;">Honest answer</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Claro que sí</b></td><td style="padding: 12px; border: 1px solid #ddd;">Of course / Certainly</td><td style="padding: 12px; border: 1px solid #ddd;">Strong agreement</td></tr>
+
+            <tr style="background: #f1f5f9;"><td colspan="3" style="padding: 10px; font-weight: bold; color: #475569;">LA PARROQUIA (PARISH LIFE)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¡Dios le bendiga!</b></td><td style="padding: 12px; border: 1px solid #ddd;">God bless you!</td><td style="padding: 12px; border: 1px solid #ddd;">Common blessing</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Si Dios quiere</b></td><td style="padding: 12px; border: 1px solid #ddd;">God willing</td><td style="padding: 12px; border: 1px solid #ddd;">Talking about plans</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Rezo por usted</b></td><td style="padding: 12px; border: 1px solid #ddd;">I pray for you</td><td style="padding: 12px; border: 1px solid #ddd;">Support</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Muchas felicidades</b></td><td style="padding: 12px; border: 1px solid #ddd;">Congratulations</td><td style="padding: 12px; border: 1px solid #ddd;">Birthdays / Sacraments</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Bienvenido</b></td><td style="padding: 12px; border: 1px solid #ddd;">Welcome</td><td style="padding: 12px; border: 1px solid #ddd;">To a newcomer</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>¿A qué hora es la Misa?</b></td><td style="padding: 12px; border: 1px solid #ddd;">What time is Mass?</td><td style="padding: 12px; border: 1px solid #ddd;">Schedule info</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Pase adelante</b></td><td style="padding: 12px; border: 1px solid #ddd;">Come on in</td><td style="padding: 12px; border: 1px solid #ddd;">Inviting someone in</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Igualmente</b></td><td style="padding: 12px; border: 1px solid #ddd;">Likewise / You too</td><td style="padding: 12px; border: 1px solid #ddd;">Response to blessings</td></tr>
+
+            <tr style="background: #f1f5f9;"><td colspan="3" style="padding: 10px; font-weight: bold; color: #475569;">DESPEDIDAS (FAREWELLS)</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Adiós</b></td><td style="padding: 12px; border: 1px solid #ddd;">Goodbye</td><td style="padding: 12px; border: 1px solid #ddd;">General</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Hasta luego</b></td><td style="padding: 12px; border: 1px solid #ddd;">See you later</td><td style="padding: 12px; border: 1px solid #ddd;">Common</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Hasta mañana</b></td><td style="padding: 12px; border: 1px solid #ddd;">See you tomorrow</td><td style="padding: 12px; border: 1px solid #ddd;">Closing the day</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Nos vemos</b></td><td style="padding: 12px; border: 1px solid #ddd;">We'll see each other</td><td style="padding: 12px; border: 1px solid #ddd;">Informal</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Cuídese mucho</b></td><td style="padding: 12px; border: 1px solid #ddd;">Take care of yourself</td><td style="padding: 12px; border: 1px solid #ddd;">Caring goodbye</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Vaya con Dios</b></td><td style="padding: 12px; border: 1px solid #ddd;">Go with God</td><td style="padding: 12px; border: 1px solid #ddd;">Formal/Religious</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Buen viaje</b></td><td style="padding: 12px; border: 1px solid #ddd;">Have a good trip</td><td style="padding: 12px; border: 1px solid #ddd;">Travel</td></tr>
+            <tr><td style="padding: 12px; border: 1px solid #ddd;"><b>Que tenga un buen día</b></td><td style="padding: 12px; border: 1px solid #ddd;">Have a good day</td><td style="padding: 12px; border: 1px solid #ddd;">Polite exit</td></tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 30px; padding: 20px; background: #fffbeb; border-radius: 15px; border: 1px solid #fde68a;">
+        <h3 style="margin: 0; color: #b45309;">💡 Teacher's Tip:</h3>
+        <p style="margin: 10px 0 0 0; font-size: 1.1rem;">
+            When you aren't sure which one to use, <b>"¡Hola!"</b> and <b>"Gracias"</b> are your best friends. 
+            In the parish, adding <b>"Dios le bendiga"</b> is always a beautiful way to show respect and kindness.
+        </p>
+    </div>
+</div>
+
+<div id="tiempos" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">12. Guía Maestra de los Tiempos</h1>
+    <p style="font-size: 1.15rem; color: #475569; line-height: 1.6; margin-bottom: 30px;">
+        Mastering Spanish tenses is like learning an instrument—it takes practice to get the rhythm right. 
+        In Spanish, we pay special attention to <b>mood</b> (facts vs. desires) and <b>respect</b> (addressing elders).
+    </p>
+
+    <div style="background: #f0fdfa; border: 1px solid #5eead4; padding: 25px; border-radius: 15px; margin-bottom: 40px; border-left: 10px solid #0d9488;">
+        <h2 style="color: #0f766e; margin-top: 0;">⚠️ El Factor de Respeto (Tú vs. Usted)</h2>
+        <p>In a community or parish setting, use <b>Usted (Ud.)</b> to show respect to elders, priests, and strangers.</p>
+        
+        <table style="width: 100%; border-collapse: collapse; background: white; margin-top: 15px;">
+            <tr style="background: #0d9488; color: white;">
+                <th style="padding: 10px; border: 1px solid #ddd;">Feature</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Informal (Tú)</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">Formal (Usted)</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;"><b>Usage</b></td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Friends, family, kids</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Priests, elders, superiors</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;"><b>Verb Ending</b></td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Usually ends in <b>-s</b> (Hablas)</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">Drops the <b>-s</b> (Habla)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd;"><b>Command</b></td>
+                <td style="padding: 10px; border: 1px solid #ddd;">¡Habla! (Speak!)</td>
+                <td style="padding: 10px; border: 1px solid #ddd;">¡Hable! (Please speak)</td>
+            </tr>
+        </table>
+    </div>
+
+    <h2 style="color: #1e40af; border-bottom: 2px solid #1e40af; padding-bottom: 10px; margin-top: 40px;">1. Indicative Mood (Realities & Facts)</h2>
+    <p>Used for stating facts, asking questions, and describing actual events.</p>
+    
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 40px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <thead>
+            <tr style="background: #1e40af; color: white; text-align: left;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Spanish Tense</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">English Equivalent</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Example (Hablar)</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">English Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Presente</td><td>Present Simple</td><td>Yo <b>hablo</b></td><td>I speak / am speaking</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid #cbd5e1;">Pretérito Perfecto</td><td>Present Perfect</td><td>Yo <b>he hablado</b></td><td>I have spoken</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Pretérito Imperfecto</td><td>Imperfect (Past)</td><td>Yo <b>hablaba</b></td><td>I used to speak</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid #cbd5e1;">Pretérito Indefinido</td><td>Past Simple</td><td>Yo <b>hablé</b></td><td>I spoke (finished)</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Futuro Próximo</td><td>Near Future</td><td><b>Voy a hablar</b></td><td>I am going to speak</td></tr>
+            <tr style="background: #f8fafc;"><td style="padding: 10px; border: 1px solid #cbd5e1;">Futuro Simple</td><td>Future Simple</td><td>Yo <b>hablaré</b></td><td>I will speak</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Condicional Simple</td><td>Conditional</td><td>Yo <b>hablaría</b></td><td>I would speak</td></tr>
+        </tbody>
+    </table>
+
+    <h2 style="color: #8b5cf6; border-bottom: 2px solid #8b5cf6; padding-bottom: 10px; margin-top: 40px;">2. Subjunctive Mood (Desires, Doubts & Emotions)</h2>
+    <p>Used when expressing subjectivity: "I hope that...", "Maybe...", or "If I were..."</p>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 40px; background: white;">
+        <thead>
+            <tr style="background: #8b5cf6; color: white; text-align: left;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Spanish Tense</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Example (Hablar)</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">English Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Presente de Subj.</td><td>(que) yo <b>hable</b></td><td>(that) I speak</td></tr>
+            <tr style="background: #fdf4ff;"><td style="padding: 10px; border: 1px solid #cbd5e1;">Imperfecto de Subj.</td><td>(que) yo <b>hablara</b></td><td>(that) I spoke / were to speak</td></tr>
+        </tbody>
+    </table>
+
+    <h2 style="color: #dc2626; border-bottom: 2px solid #dc2626; padding-bottom: 10px; margin-top: 40px;">3. Imperative Mood (Commands & Requests)</h2>
+    <p>Essential for giving directions or asking for help respectfully.</p>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 40px; background: white;">
+        <thead>
+            <tr style="background: #dc2626; color: white; text-align: left;">
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Form</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Usage</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">Spanish</th>
+                <th style="padding: 12px; border: 1px solid #cbd5e1;">English</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Informal (+)</td><td>To a friend</td><td><b>¡Habla!</b></td><td>Speak!</td></tr>
+            <tr style="background: #fff5f5;"><td style="padding: 10px; border: 1px solid #cbd5e1;">Formal (+)</td><td>To an Elder</td><td><b>¡Hable!</b></td><td>Please, speak</td></tr>
+            <tr><td style="padding: 10px; border: 1px solid #cbd5e1;">Negativo</td><td>Prohibition</td><td><b>¡No hables!</b></td><td>Don't speak</td></tr>
+        </tbody>
+    </table>
+
+    <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 25px; border-radius: 15px; margin-top: 30px;">
+        <h3 style="margin-top: 0; color: #b45309;">💡 Teacher's Secret:</h3>
+        <ul style="font-size: 1.1rem; line-height: 1.8; color: #92400e; padding-left: 20px;">
+            <li><b>The "Two Pasts":</b> Use <i>Indefinido</i> (hablé) for actions with a specific date/time. Use <i>Imperfecto</i> (hablaba) to describe how things "used to be."</li>
+            <li><b>Respect is Key:</b> When in doubt, always use the <b>Usted</b> form (no -s at the end). It is never wrong to be too polite!</li>
+        </ul>
+    </div>
+</div>
+
+<div id="irregulares" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">13. Los 10 Verbos Irregulares</h1>
+    <p style="font-size: 1.15rem; color: #475569; margin-bottom: 30px;">These verbs are the foundation of Spanish. Unlike regular verbs, their "stems" change significantly across different tenses.</p>
+
+    <style>
+        .verb-block { margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        /* Uniform Light Blue Header Bar */
+        .verb-header { background: #e0f2fe; color: #0369a1; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #bae6fd; }
+        .verb-header h2 { margin: 0; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; }
+        .verb-header span { font-size: 0.9rem; font-style: italic; font-weight: bold; }
+        
+        .verb-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .verb-table th { background: #f8fafc; text-align: left; padding: 12px; border-bottom: 2px solid #e2e8f0; color: #64748b; text-transform: uppercase; font-size: 0.8rem; }
+        .verb-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+        .tense-name { font-weight: bold; color: #1e40af; }
+        .verb-form { font-family: 'Courier New', monospace; font-weight: bold; color: #dc2626; font-size: 1.1rem; }
+    </style>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>1. SER (To be)</h2><span>Identity & Origin</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Soy</td><td>I am</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He sido</td><td>I have been</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Era</td><td>I used to be</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Fui</td><td>I was</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a ser</td><td>I am going to be</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Seré</td><td>I will be</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Sería</td><td>I would be</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>2. ESTAR (To be)</h2><span>Location & Emotion</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Estoy</td><td>I am</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He estado</td><td>I have been</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Estaba</td><td>I was (ongoing)</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Estuve</td><td>I was (finished)</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a estar</td><td>I am going to be</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Estaré</td><td>I will be</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Estaría</td><td>I would be</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>3. IR (To go)</h2><span>Movement</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Voy</td><td>I go</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He ido</td><td>I have gone</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Iba</td><td>I used to go</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Fui</td><td>I went</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a ir</td><td>I am going to go</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Iré</td><td>I will go</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Iría</td><td>I would go</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>4. TENER (To have)</h2><span>Possession & Age</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Tengo</td><td>I have</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He tenido</td><td>I have had</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Tenía</td><td>I used to have</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Tuve</td><td>I had</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a tener</td><td>I am going to have</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Tendré</td><td>I will have</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Tendría</td><td>I would have</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>5. HACER (To do / make)</h2><span>Creation</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Hago</td><td>I do / make</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He hecho</td><td>I have done</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Hacía</td><td>I used to do</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Hice</td><td>I did</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a hacer</td><td>I am going to do</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Haré</td><td>I will do</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Haría</td><td>I would do</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>6. DECIR (To say)</h2><span>Communication</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Digo</td><td>I say</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He dicho</td><td>I have said</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Decía</td><td>I used to say</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Dije</td><td>I said</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a decir</td><td>I am going to say</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Diré</td><td>I will say</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Diría</td><td>I would say</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>7. PODER (Can)</h2><span>Ability</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Puedo</td><td>I can</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He podido</td><td>I have been able</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Podía</td><td>I used to be able</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Pude</td><td>I could (managed)</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a poder</td><td>I'm going to be able</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Podré</td><td>I will be able</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Podría</td><td>I would be able</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>8. SABER (To know)</h2><span>Information</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Sé</td><td>I know</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He sabido</td><td>I have known</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Sabía</td><td>I used to know</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Supe</td><td>I found out</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a saber</td><td>I'm going to know</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Sabré</td><td>I will know</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Sabría</td><td>I would know</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>9. QUERER (To want)</h2><span>Desire</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Quiero</td><td>I want</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He querido</td><td>I have wanted</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Quería</td><td>I used to want</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Quise</td><td>I tried / wanted</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a querer</td><td>I'm going to want</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Querré</td><td>I will want</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Querría</td><td>I would want</td></tr>
+        </table>
+    </div>
+
+    <div class="verb-block">
+        <div class="verb-header"><h2>10. VENIR (To come)</h2><span>Arrival</span></div>
+        <table class="verb-table">
+            <tr><th>Spanish Tense</th><th>English Equivalent</th><th>Example (Yo)</th><th>Meaning</th></tr>
+            <tr><td class="tense-name">Presente</td><td>Present Simple</td><td class="verb-form">Vengo</td><td>I come</td></tr>
+            <tr><td class="tense-name">Pretérito Perfecto</td><td>Present Perfect</td><td class="verb-form">He venido</td><td>I have come</td></tr>
+            <tr><td class="tense-name">Pretérito Imperfecto</td><td>Imperfect</td><td class="verb-form">Venía</td><td>I used to come</td></tr>
+            <tr><td class="tense-name">Pretérito Indefinido</td><td>Past Simple</td><td class="verb-form">Vine</td><td>I came</td></tr>
+            <tr><td class="tense-name">Futuro Próximo</td><td>Near Future</td><td class="verb-form">Voy a venir</td><td>I'm going to come</td></tr>
+            <tr><td class="tense-name">Futuro Simple</td><td>Future Simple</td><td class="verb-form">Vendré</td><td>I will come</td></tr>
+            <tr><td class="tense-name">Condicional Simple</td><td>Conditional</td><td class="verb-form">Vendría</td><td>I would come</td></tr>
+        </table>
+    </div>
+</div>
+
+<div id="hayque" class="section">
+    <h1 style="color: #b91c1c; font-size: 2.8rem; margin-bottom: 10px;">14. El uso de "Hay" y "Hay que"</h1>
+    <p style="font-size: 1.3rem; color: #475569; margin-bottom: 30px;">Understanding existence versus general obligation.</p>
+
+    <div style="margin-bottom: 40px; border: 1px solid #ddd6fe; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f5f3ff; color: #5b21b6; padding: 20px; font-weight: bold; border-bottom: 1px solid #ddd6fe; text-transform: uppercase; font-size: 1.2rem;">
+            I. HAY (There is / There are)
+        </div>
+        <div style="padding: 25px;">
+            <p style="font-size: 1.2rem; line-height: 1.6;">Use <b>Hay</b> to say that something exists. It never changes, whether the object is singular or plural.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div style="background: #ffffff; padding: 15px; border-radius: 10px; border: 1px dashed #a78bfa;">
+                    <span style="color: #7c3aed; font-weight: bold; font-size: 1.3rem;">Singular:</span>
+                    <p style="font-size: 1.25rem; margin: 10px 0;"><b>Hay</b> una iglesia en el pueblo.<br>
+                    <small style="color: #6b7280;">(There is a church in the town.)</small></p>
+                </div>
+                <div style="background: #ffffff; padding: 15px; border-radius: 10px; border: 1px dashed #a78bfa;">
+                    <span style="color: #7c3aed; font-weight: bold; font-size: 1.3rem;">Plural:</span>
+                    <p style="font-size: 1.25rem; margin: 10px 0;"><b>Hay</b> muchos niños aquí.<br>
+                    <small style="color: #6b7280;">(There are many children here.)</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f0f9ff; color: #0369a1; padding: 20px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.2rem;">
+            II. HAY QUE + [Verb] (One must / It is necessary)
+        </div>
+        <div style="padding: 25px;">
+            <p style="font-size: 1.2rem; line-height: 1.6;">Use <b>Hay que</b> followed by an unconjugated verb to express a general rule or necessity. It is impersonal (for everyone).</p>
+            
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.3rem; margin-top: 15px;">
+                <tr style="background: #f8fafc; border-bottom: 2px solid #bae6fd;">
+                    <th style="padding: 15px; text-align: left;">Spanish Expression</th>
+                    <th style="padding: 15px; text-align: left;">English Meaning</th>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hay que rezar</b> todos los días.</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">One must pray every day.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hay que estudiar</b> mucho.</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">It is necessary to study a lot.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hay que escuchar</b> al Padre.</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">One must listen to the Father.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Hay que tener</b> paciencia.</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">One must have patience.</td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="background: #fefce8; border: 2px solid #fef08a; padding: 25px; border-radius: 15px;">
+        <h3 style="margin-top: 0; color: #854d0e; font-size: 1.5rem;">Quick Summary:</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1.2rem;">
+            <div>
+                <b style="color: #b45309;">HAY + Noun</b>
+                <p>States that a person or thing <b>exists</b>.</p>
+                <p style="font-style: italic;">"Hay comida." (There is food.)</p>
+            </div>
+            <div>
+                <b style="color: #b45309;">HAY QUE + Verb</b>
+                <p>States that an action <b>needs to be done</b>.</p>
+                <p style="font-style: italic;">"Hay que comer." (One must eat.)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="puedeque" class="section">
+    <h1 style="color: #b91c1c; font-size: 2.8rem; margin-bottom: 10px;">16. Puede que!</h1>
+    <p style="font-size: 1.3rem; color: #475569; margin-bottom: 30px;">
+        In Spanish, "Might" isn't a single word. It is a <b>mood</b>. When you express doubt or probability using phrases like <i>Puede que</i>, <i>Tal vez</i>, or <i>Quizás</i>, you trigger the <b>Subjunctive Mood</b>.
+    </p>
+
+    <div style="margin-bottom: 40px; border: 1px solid #ddd6fe; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #ede9fe; color: #5b21b6; padding: 18px; font-weight: bold; border-bottom: 1px solid #ddd6fe; text-transform: uppercase; font-size: 1.1rem;">
+            I. Possession: "I might have [Something]"
+        </div>
+        <div style="padding: 20px;">
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #4b5563;">Use this when you aren't sure if you possess an object or a quality right now. In Spanish, the verb <b>Tener</b> (to have) must change to <b>Tenga</b>.</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ddd6fe; background: #fdfcff; text-align: left;">
+                        <th style="padding: 12px;">Intent</th>
+                        <th style="padding: 12px;">Spanish</th>
+                        <th style="padding: 12px;">Example Sentence</th>
+                        <th style="padding: 12px;">English Translation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f3f4f6;">
+                        <td style="padding: 12px;"><b>I might have</b></td>
+                        <td style="padding: 12px;">Puede que tenga</td>
+                        <td style="padding: 12px;">Puede que tenga la respuesta en mis notas.</td>
+                        <td style="padding: 12px; color: #64748b;">I might have the answer in my notes.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f3f4f6;">
+                        <td style="padding: 12px;"><b>You might have</b></td>
+                        <td style="padding: 12px;">Puede que tengas</td>
+                        <td style="padding: 12px;">Puede que tengas un resfriado.</td>
+                        <td style="padding: 12px; color: #64748b;">You might have a cold.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f3f4f6;">
+                        <td style="padding: 12px;"><b>He/She might have</b></td>
+                        <td style="padding: 12px;">Puede que tenga</td>
+                        <td style="padding: 12px;">Ella no contesta; puede que tenga mucho trabajo.</td>
+                        <td style="padding: 12px; color: #64748b;">She doesn't answer; she might have a lot of work.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f3f4f6;">
+                        <td style="padding: 12px;"><b>We might have</b></td>
+                        <td style="padding: 12px;">Puede que tengamos</td>
+                        <td style="padding: 12px;">Puede que tengamos suficiente dinero.</td>
+                        <td style="padding: 12px; color: #64748b;">We might have enough money.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>They might have</b></td>
+                        <td style="padding: 12px;">Puede que tengan</td>
+                        <td style="padding: 12px;">Puede que ellos tengan hambre.</td>
+                        <td style="padding: 12px; color: #64748b;">They might be (have) hungry.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #e2e8f0; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f8fafc; color: #334155; padding: 18px; font-weight: bold; border-bottom: 1px solid #e2e8f0; text-transform: uppercase; font-size: 1.1rem;">
+            II. Past Actions: "I might have [Done Something]"
+        </div>
+        <div style="padding: 20px;">
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #4b5563;">Use this when you are guessing about something that already happened. This uses <b>Haya</b> (the subjunctive of haber) + the past participle.</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8f0; background: #f1f5f9; text-align: left;">
+                        <th style="padding: 12px;">Intent</th>
+                        <th style="padding: 12px;">Spanish</th>
+                        <th style="padding: 12px;">Example Sentence</th>
+                        <th style="padding: 12px;">English Translation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>I might have forgotten</b></td>
+                        <td style="padding: 12px;">Puede que haya olvidado</td>
+                        <td style="padding: 12px;">Puede que haya olvidado apagar la luz.</td>
+                        <td style="padding: 12px; color: #64748b;">I might have forgotten to turn off the light.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>I might have lost</b></td>
+                        <td style="padding: 12px;">Puede que haya perdido</td>
+                        <td style="padding: 12px;">Puede que haya perdido mis llaves en el taxi.</td>
+                        <td style="padding: 12px; color: #64748b;">I might have lost my keys in the taxi.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>I might have said</b></td>
+                        <td style="padding: 12px;">Puede que haya dicho</td>
+                        <td style="padding: 12px;">Puede que haya dicho algo malo sin querer.</td>
+                        <td style="padding: 12px; color: #64748b;">I might have said something bad without meaning to.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>It might have rained</b></td>
+                        <td style="padding: 12px;">Puede que haya llovido</td>
+                        <td style="padding: 12px;">El suelo está mojado; puede que haya llovido.</td>
+                        <td style="padding: 12px; color: #64748b;">The ground is wet; it might have rained.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f0f9ff; color: #0369a1; padding: 18px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.1rem;">
+            III. Characteristics & Status: "I might be..."
+        </div>
+        <div style="padding: 20px;">
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #4b5563;">In English, we often say "I might have a headache," but also "I might be tired." In Spanish, if "might have" describes a state, we use <b>Sea</b> or <b>Esté</b>.</p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #bae6fd; background: #f0f9ff; text-align: left;">
+                        <th style="padding: 12px;">Intent</th>
+                        <th style="padding: 12px;">Spanish</th>
+                        <th style="padding: 12px;">Example Sentence</th>
+                        <th style="padding: 12px;">English Translation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>It might be (Essence)</b></td>
+                        <td style="padding: 12px;">Puede que sea</td>
+                        <td style="padding: 12px;">No estoy seguro, pero puede que sea verdad.</td>
+                        <td style="padding: 12px; color: #64748b;">I'm not sure, but it might be true.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>He might be (Status)</b></td>
+                        <td style="padding: 12px;">Puede que esté</td>
+                        <td style="padding: 12px;">Él está muy callado; puede que esté cansado.</td>
+                        <td style="padding: 12px; color: #64748b;">He is very quiet; he might be tired.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 20px; border: 1px solid #fde68a; border-radius: 15px; overflow: hidden; background: #fffbeb;">
+        <div style="background: #fef3c7; color: #92400e; padding: 18px; font-weight: bold; border-bottom: 1px solid #fde68a; text-transform: uppercase; font-size: 1.1rem;">
+            IV. The Probability Cheat Sheet (Variations)
+        </div>
+        <div style="padding: 25px;">
+            <div style="margin-bottom: 20px;">
+                <b style="font-size: 1.2rem; color: #b45309;">Tal vez / Quizás:</b> Standard "Maybe/Perhaps." <b>Requires Subjunctive</b> (tenga).
+                <p style="margin: 5px 0 0 20px; color: #4b5563;"><i>Tal vez tenga tiempo mañana. (Maybe I'll have time tomorrow.)</i></p>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <b style="font-size: 1.2rem; color: #b45309;">A lo mejor:</b> The "Native Shortcut." It means "might/maybe" but it is the ONLY one that uses <b>Normal Indicative</b> verbs (tengo).
+                <p style="margin: 5px 0 0 20px; color: #4b5563;"><i>A lo mejor tengo la solución. (I might have the solution.)</i></p>
+            </div>
+            <div>
+                <b style="font-size: 1.2rem; color: #b45309;">Future of Probability:</b> Using the Future tense to guess about the present.
+                <p style="margin: 5px 0 0 20px; color: #4b5563;"><i>¿Dónde está Juan? Estará en su casa. (Where is Juan? He might be/is probably at home.)</i></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="conectores" class="section">
+    <h1 style="color: #b91c1c; font-size: 2.8rem; margin-bottom: 10px;">17. Conectores de Lógica</h1>
+    <p style="font-size: 1.3rem; color: #475569; margin-bottom: 30px;">
+        These words are the "bridges" of conversation. They allow you to contrast ideas, show cause and effect, and tell stories smoothly.
+    </p>
+
+    <div style="margin-bottom: 40px; border: 1px solid #fca5a5; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #fef2f2; color: #991b1b; padding: 18px; font-weight: bold; border-bottom: 1px solid #fca5a5; text-transform: uppercase; font-size: 1.1rem;">
+            I. Contrast: How to pivot an idea
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #fca5a5; background: #fffaf0; text-align: left;">
+                        <th style="padding: 12px;">Connector</th>
+                        <th style="padding: 12px;">Meaning</th>
+                        <th style="padding: 12px;">Spanish Example</th>
+                        <th style="padding: 12px;">English Translation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Pero</b></td>
+                        <td style="padding: 12px;">But</td>
+                        <td style="padding: 12px;">Quiero ir, <b>pero</b> no puedo.</td>
+                        <td style="padding: 12px;">I want to go, <b>but</b> I can't.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Sino</b></td>
+                        <td style="padding: 12px;">But rather</td>
+                        <td style="padding: 12px;">No es rojo, <b>sino</b> azul.</td>
+                        <td style="padding: 12px;">It isn't red, <b>but (rather)</b> blue.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>Sin embargo</b></td>
+                        <td style="padding: 12px;">However</td>
+                        <td style="padding: 12px;">Hace sol; <b>sin embargo</b>, hace frío.</td>
+                        <td style="padding: 12px;">It's sunny; <b>however</b>, it is cold.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bae6fd; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f0f9ff; color: #075985; padding: 18px; font-weight: bold; border-bottom: 1px solid #bae6fd; text-transform: uppercase; font-size: 1.1rem;">
+            II. Cause & Effect: Explaining "Why"
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; width: 20%;"><b>Así que</b></td>
+                        <td style="padding: 12px;">Tengo hambre, <b>así que</b> voy a comer.</td>
+                        <td style="padding: 12px; color: #64748b;">I'm hungry, <b>so</b> I'm going to eat.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Por eso</b></td>
+                        <td style="padding: 12px;">Llovió mucho, <b>por eso</b> no fui.</td>
+                        <td style="padding: 12px; color: #64748b;">It rained a lot, <b>that's why</b> I didn't go.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>Ya que</b></td>
+                        <td style="padding: 12px;"><b>Ya que</b> estás aquí, ayúdame.</td>
+                        <td style="padding: 12px; color: #64748b;"><b>Since</b> you are here, help me.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 40px; border: 1px solid #bbf7d0; border-radius: 15px; overflow: hidden; background: white;">
+        <div style="background: #f0fdf4; color: #166534; padding: 18px; font-weight: bold; border-bottom: 1px solid #bbf7d0; text-transform: uppercase; font-size: 1.1rem;">
+            III. Time Sequence: Telling a Story
+        </div>
+        <div style="padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 1.15rem;">
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; width: 25%;"><b>Primero</b> (First)</td>
+                        <td style="padding: 12px;"><b>Primero</b>, tomo café.</td>
+                        <td style="padding: 12px; color: #64748b;"><b>First</b>, I drink coffee.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Luego / Después</b></td>
+                        <td style="padding: 12px;"><b>Luego</b>, voy al trabajo.</td>
+                        <td style="padding: 12px; color: #64748b;"><b>Then / Afterward</b>, I go to work.</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px;"><b>Mientras</b> (While)</td>
+                        <td style="padding: 12px;">Estudio <b>mientras</b> escucho música.</td>
+                        <td style="padding: 12px; color: #64748b;">I study <b>while</b> listening to music.</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;"><b>Al final</b> (Finally)</td>
+                        <td style="padding: 12px;"><b>Al final</b>, regresé a casa.</td>
+                        <td style="padding: 12px; color: #64748b;"><b>In the end</b>, I returned home.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="border: 1px solid #e2e8f0; border-radius: 15px; overflow: hidden; background: #f8fafc;">
+        <div style="background: #334155; color: white; padding: 18px; font-weight: bold; text-transform: uppercase; font-size: 1.1rem;">
+            IV. Fillers: Sounding like a native speaker
+        </div>
+        <div style="padding: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 1.15rem;">
+                <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    <b style="color: #1e293b;">O sea</b> (I mean / In other words)<br>
+                    <i>"Tengo mucho trabajo, <b>o sea</b>, estoy ocupado."</i>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    <b style="color: #1e293b;">Entonces</b> (So / Then)<br>
+                    <i>"¿No vienes? <b>Entonces</b>, me voy."</i>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    <b style="color: #1e293b;">Pues...</b> (Well...)<br>
+                    <i>"¿Te gusta? <b>Pues</b>... no mucho."</i>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                    <b style="color: #1e293b;">Digo</b> (I mean / I say)<br>
+                    <i>"Mañana, <b>digo</b>, el lunes."</i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="santa misa" class="section">
+    <style>
+        .sacred-ledger {
+            background-color: #fdfaf3;
+            background-image: radial-gradient(#f3e9d2 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 50px;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.1);
+            font-family: 'Georgia', serif;
+            color: #1a1a1a;
+            max-width: 950px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .missal-title {
+            text-align: center;
+            color: #8b0000;
+            font-variant: small-caps;
+            letter-spacing: 3px;
+            border-bottom: 2px double #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+
+        .part-header {
+            color: #8b0000;
+            font-size: 1.6rem;
+            border-bottom: 1px solid #d4af37;
+            margin: 35px 0 20px 0;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .rubric {
+            color: #c53030;
+            font-style: italic;
+            font-size: 0.85rem;
+            display: block;
+            margin: 20px 0 10px 0;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .priest-voice {
+            font-weight: 800;
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #8b0000;
+        }
+
+        .people-voice {
+            font-weight: 400;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 15px;
+        }
+
+        .prayer-block {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .words-of-jesus {
+            color: #b91c1c; 
+            font-size: 1.4rem;
+            letter-spacing: 1.5px;
+            line-height: 1.8;
+            display: block;
+            margin: 25px 0;
+            padding: 15px;
+            border-top: 1px solid #d4af37;
+            border-bottom: 1px solid #d4af37;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .doxology-highlight {
+            background-color: #fff9db;
+            border: 2px solid #d4af37;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+    </style>
+
+    <div class="sacred-ledger">
+        <h1 class="missal-title">Ordinario de la Misa</h1>
+
+        <h2 class="part-header">Ritos Iniciales</h2>
+        
+        <span class="priest-voice">En el nombre del Padre, y del Hijo, y del Espíritu Santo.</span>
+        <span class="people-voice">Amén.</span>
+
+        <span class="priest-voice">
+            La gracia de nuestro Señor Jesucristo, el amor del Padre y la comunión del Espíritu Santo estén con todos vosotros.
+        </span>
+        <span class="people-voice">Y con tu espíritu.</span>
+
+        <span class="rubric">Acto Penitencial</span>
+        <span class="priest-voice">Hermanos: para celebrar dignamente estos sagrados misterios, reconozcamos nuestros pecados.</span>
+        <div class="prayer-block">
+            <span class="people-voice">
+                Yo confieso ante Dios todopoderoso y ante vosotros, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión. Por mi culpa, por mi culpa, por mi gran culpa. Por eso ruego a santa María, siempre Virgen, a los ángeles, a los santos y a vosotros, hermanos, que intercedáis por mí ante Dios, nuestro Señor.
+            </span>
+        </div>
+        <span class="priest-voice">Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna.</span>
+        <span class="people-voice">Amén.</span>
+
+        <span class="rubric">Kyrie</span>
+        <span class="priest-voice">Señor, ten piedad.</span>
+        <span class="people-voice">Señor, ten piedad.</span>
+        <span class="priest-voice">Cristo, ten piedad.</span>
+        <span class="people-voice">Cristo, ten piedad.</span>
+        <span class="priest-voice">Señor, ten piedad.</span>
+        <span class="people-voice">Señor, ten piedad.</span>
+
+        <span class="rubric">Gloria</span>
+        <div class="prayer-block">
+            <span class="people-voice">
+                Gloria a Dios en el cielo, y en la tierra paz a los hombres que ama el Señor. Por tu inmensa gloria te alabamos, te bendecimos, te adoramos, te glorificamos, te damos gracias, Señor Dios, Rey celestial, Dios Padre todopoderoso. Señor, Hijo único, Jesucristo, Señor Dios, Cordero de Dios, Hijo del Padre; tú que quitas el pecado del mundo, ten piedad de nosotros; tú que quitas el pecado del mundo, atiende nuestra súplica; tú que estás sentado a la derecha del Padre, ten piedad de nosotros. Porque sólo tú eres Santo, sólo tú Señor, sólo tú Altísimo, Jesucristo, con el Espíritu Santo en la gloria de Dios Padre. Amén.
+            </span>
+        </div>
+
+        <h2 class="part-header">Liturgia de la Palabra</h2>
+        <span class="rubric">Primera y Segunda Lectura</span>
+        <span class="priest-voice">Palabra de Dios.</span>
+        <span class="people-voice">Te alabamos, Señor.</span>
+
+        <span class="rubric">Evangelio</span>
+        <span class="priest-voice">El Señor esté con vosotros.</span>
+        <span class="people-voice">Y con tu espíritu.</span>
+        <span class="priest-voice">Lectura del santo Evangelio según san...</span>
+        <span class="people-voice">Gloria a ti, Señor.</span>
+        <span class="priest-voice">Palabra del Señor.</span>
+        <span class="people-voice">Gloria a ti, Señor Jesús.</span>
+
+        <span class="rubric">Credo</span>
+        <div class="prayer-block">
+            <span class="people-voice">
+                Creo en un solo Dios, Padre todopoderoso, Creador del cielo y de la tierra, de todo lo visible y lo invisible. Creo en un solo Señor, Jesucristo, Hijo único de Dios, nacido del Padre antes de todos los siglos: Dios de Dios, Luz de Luz, Dios verdadero de Dios verdadero, engendrado, no creado, de la misma naturaleza del Padre, por quien todo fue hecho; que por nosotros, los hombres, y por nuestra salvación bajó del cielo; y por obra del Espíritu Santo se encarnó de María, la Virgen, y se hizo hombre; y por nuestra causa fue crucificado en tiempos de Poncio Pilato; padeció y fue sepultado, y resucitó al tercer día, según las Escrituras, y subió al cielo, y está sentado a la derecha del Padre; y de nuevo vendrá con gloria para juzgar a vivos y muertos, y su reino no tendrá fin. Creo en el Espíritu Santo, Señor y dador de vida, que procede del Padre y del Hijo, que con el Padre y el Hijo recibe una misma adoración y gloria, y que habló por los profetas. Creo en la Iglesia, que es una, santa, católica y apostólica. Confieso que hay un solo bautismo para el perdón de los pecados. Espero la resurrección de los muertos y la vida del mundo futuro. Amén.
+            </span>
+        </div>
+
+        <h2 class="part-header">Liturgia Eucarística</h2>
+        <span class="priest-voice">Bendito seas, Señor, Dios del universo, por este pan, fruto de la tierra y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros pan de vida.</span>
+        <span class="people-voice">Bendito seas por siempre, Señor.</span>
+        <span class="priest-voice">Bendito seas, Señor, Dios del universo, por este vino, fruto de la vid y del trabajo del hombre, que recibimos de tu generosidad y ahora te presentamos; él será para nosotros bebida de salvación.</span>
+        <span class="people-voice">Bendito seas por siempre, Señor.</span>
+
+        <span class="priest-voice">Orad, hermanos, para que este sacrificio, mío y vuestro, sea agradable a Dios, Padre todopoderoso.</span>
+        <span class="people-voice">El Señor reciba de tus manos este sacrificio, para alabanza y gloria de su nombre, para nuestro bien y el de toda su santa Iglesia.</span>
+
+        <span class="rubric">Prefacio</span>
+        <span class="priest-voice">El Señor esté con vosotros.</span>
+        <span class="people-voice">Y con tu espíritu.</span>
+        <span class="priest-voice">Levantemos el corazón.</span>
+        <span class="people-voice">Lo tenemos levantado hacia el Señor.</span>
+        <span class="priest-voice">Demos gracias al Señor, nuestro Dios.</span>
+        <span class="people-voice">Es justo y necesario.</span>
+
+        <h2 class="part-header">Plegaria Eucarística II</h2>
+        <div class="prayer-block">
+            <span class="priest-voice">
+                En verdad es justo y necesario, es nuestro deber y salvación, darte gracias, Padre Santo, siempre y en todo lugar, por Jesucristo, tu Hijo amado. Por él, que es tu Palabra, hiciste todas las cosas; tú nos lo enviaste para que, hecho hombre por obra del Espíritu Santo y nacido de María, la Virgen, fuera nuestro Salvador y Redentor. Él, en cumplimiento de tu voluntad, para destruir la muerte y manifestar la resurrección, extendió sus brazos en la cruz, y así adquirió para ti un pueblo santo. Por eso con los ángeles y los santos proclamamos tu gloria, diciendo:
+            </span>
+            <span class="people-voice">
+                Santo, Santo, Santo es el Señor, Dios del Universo. Llenos están el cielo y la tierra de su gloria. Hosanna en el cielo. Bendito el que viene en nombre del Señor. Hosanna en el cielo.
+            </span>
+            <span class="priest-voice">
+                Santo eres en verdad, Señor, fuente de toda santidad; por eso te pedimos que santifiques estos dones con la efusión de tu Espíritu, de manera que sean para nosotros Cuerpo y Sangre de Jesucristo, nuestro Señor. El cual, cuando iba a ser entregado a su Pasión, voluntariamente aceptada, tomó pan; dándote gracias, lo partió y lo dio a sus discípulos diciendo:
+            </span>
+
+            <span class="words-of-jesus">
+                TOMAD Y COMED TODOS DE ÉL, <br>
+                PORQUE ESTO ES MI CUERPO, <br>
+                QUE SERÁ ENTREGADO POR VOSOTROS.
+            </span>
+
+            <span class="priest-voice">
+                Del mismo modo, acabada la cena, tomó el cáliz, y, dándote gracias de nuevo, lo pasó a sus discípulos, diciendo:
+            </span>
+
+            <span class="words-of-jesus">
+                TOMAD Y BEBED TODOS DE ÉL, <br>
+                PORQUE ÉSTE ES EL CÁLIZ DE MI SANGRE, <br>
+                SANGRE DE LA ALIANZA NUEVA Y ETERNA, <br>
+                QUE SERÁ DERRAMADA POR VOSOTROS <br>
+                Y POR TODOS LOS HOMBRES <br>
+                PARA EL PERDÓN DE LOS PECADOS. <br>
+                HACED ESTO EN CONMEMORACIÓN MÍA.
+            </span>
+
+            <span class="priest-voice">Éste es el Sacramento de nuestra fe:</span>
+            <span class="people-voice">Anunciamos tu muerte, proclamamos tu resurrección. ¡Ven, Señor Jesús!</span>
+            
+            <span class="priest-voice">
+                Así, pues, Padre, al celebrar ahora el memorial de la muerte y resurrección de tu Hijo, te ofrecemos el pan de vida y el cáliz de salvación, y te damos gracias porque nos haces dignos de servirte en tu presencia. Te pedimos, humildemente, que el Espíritu Santo congregue en la unidad a cuantos participamos del Cuerpo y Sangre de Cristo. Acuérdate, Señor, de tu Iglesia extendida por toda la tierra; y con el Papa..., con nuestro Obispo... y todos los pastores que cuidan de tu pueblo, llévala a su perfección por la caridad. Acuérdate también de nuestros hermanos que durmieron en la esperanza de la resurrección, y de todos los que han muerto en tu misericordia; admítelos a contemplar la luz de tu rostro. Ten misericordia de todos nosotros, y así, con María, la Virgen, Madre de Dios, los apóstoles y cuantos vivieron en tu amistad a través de los tiempos, merezcamos, por tu Hijo Jesucristo, compartir la vida eterna y cantar tus alabanzas.
+            </span>
+
+            <div class="doxology-highlight">
+                <span class="priest-voice" style="border-left: none; padding-left: 0; margin-bottom: 5px;">
+                    Por Cristo, con él y en él, a ti, Dios Padre omnipotente, en la unidad del Espíritu Santo, todo honor y toda gloria por los siglos de los siglos.
+                </span>
+                <span class="people-voice" style="padding-left: 0; font-weight: bold; font-size: 1.4rem; color: #8b0000;">
+                    Amén.
+                </span>
+            </div>
+        </div>
+
+        <h2 class="part-header">Rito de la Comunión</h2>
+        <span class="priest-voice">Fieles a la recomendación del Salvador y siguiendo su divina enseñanza, nos atrevemos a decir:</span>
+        <span class="rubric">Padrenuestro</span>
+        <div class="prayer-block">
+            <span class="people-voice">
+                Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal.
+            </span>
+        </div>
+        <span class="priest-voice">Líbranos de todos los males, Señor, y concédenos la paz en nuestros días, para que, ayudados por tu misericordia, vivamos siempre libres de pecado y protegidos de toda perturbación, mientras esperamos la gloriosa venida de nuestro Salvador Jesucristo.</span>
+        <span class="people-voice">Tuyo es el reino, tuyo el poder y la gloria, por siempre, Señor.</span>
+        <span class="priest-voice">Señor Jesucristo, que dijiste a tus apóstoles: "La paz os dejo, mi paz os doy"; no tengas en cuenta nuestros pecados, sino la fe de tu Iglesia y, conforme a tu palabra, concédele la paz y la unidad. Tú que vives y reinas por los siglos de los siglos.</span>
+        <span class="people-voice">Amén.</span>
+        <span class="priest-voice">La paz del Señor esté siempre con vosotros.</span>
+        <span class="people-voice">Y con tu espíritu.</span>
+
+        <span class="rubric">Cordero de Dios</span>
+        <span class="people-voice">
+            Cordero de Dios, que quitas el pecado del mundo, ten piedad de nosotros. Cordero de Dios, que quitas el pecado del mundo, ten piedad de nosotros. Cordero de Dios, que quitas el pecado del mundo, danos la paz.
+        </span>
+
+        <span class="priest-voice">Éste es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor.</span>
+        <span class="people-voice">Señor, no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme.</span>
+        <span class="priest-voice">El Cuerpo de Cristo.</span>
+        <span class="people-voice">Amén.</span>
+
+        <span class="rubric">Oración después de la Comunión</span>
+
+        <h2 class="part-header">Rito de Conclusión</h2>
+        <span class="priest-voice">El Señor esté con vosotros.</span>
+        <span class="people-voice">Y con tu espíritu.</span>
+        <span class="priest-voice">La bendición de Dios todopoderoso, Padre, Hijo y Espíritu Santo, descienda sobre vosotros.</span>
+        <span class="people-voice">Amén.</span>
+        <span class="priest-voice">Podéis ir en paz.</span>
+        <span class="people-voice">Demos gracias a Dios.</span>
+    </div>
+</div>
+
+<div id="oraciones" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">19. Oraciones Básicas</h1>
+    <p class="subtitle">Colección de oraciones fundamentales para la vida cristiana y el estudio.</p>
+
+    <style>
+        .prayers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .prayer-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .prayer-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent);
+        }
+
+        .prayer-card h3 {
+            margin-top: 0;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .prayer-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #475569;
+            white-space: pre-line; /* Mantiene los saltos de línea */
+        }
+
+        .special-prayer {
+            border-top: 4px solid #8b0000;
+            background: #fffcfc;
+        }
+    </style>
+
+    <div class="prayers-grid">
+        <div class="prayer-card">
+            <h3>1. El Signo de la Cruz</h3>
+            <p class="prayer-text">Por la señal de la Santa Cruz, de nuestros enemigos, líbranos Señor, Dios nuestro. En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>2. El Padre Nuestro</h3>
+            <p class="prayer-text">Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>3. El Ave María</h3>
+            <p class="prayer-text">Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>4. El Gloria</h3>
+            <p class="prayer-text">Gloria al Padre, al Hijo y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>5. Ángel de la Guarda</h3>
+            <p class="prayer-text">Ángel de mi guarda, dulce compañía, no me desampares ni de noche ni de día. No me dejes solo, que me perdería, hasta que me pongas en paz y alegría con todos los santos, Jesús, José y María. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>6. Bendición de los Alimentos</h3>
+            <p class="prayer-text">Bendice, Señor, estos alimentos que por tu bondad vamos a tomar. Bendice a quienes los prepararon y da pan a los que tienen hambre. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>7. Oración de la Mañana</h3>
+            <p class="prayer-text">Señor, en el silencio de este día que nace, vengo a pedirte paz, sabiduría y fortaleza. Hoy quiero mirar al mundo con ojos llenos de amor; ser paciente, comprensivo, humilde y dulce. Cierra mis oídos a toda murmuración, guarda mi lengua de toda maledicencia. Que los pensamientos que de mí fluyan sean bendiciones. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>8. La Salve</h3>
+            <p class="prayer-text">Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando, en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce siempre Virgen María! Ruega por nosotros, Santa Madre de Dios, para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>9. Acto de Contrición</h3>
+            <p class="prayer-text">Pésame Dios mío y me arrepiento de todo corazón de haberte ofendido. Pésame por el infierno que merecí y por el cielo que perdí; pero mucho más me pesa porque pecando ofendí a un Dios tan bueno y tan grande como vos. Antes querría haber muerto que haberte ofendido, y propongo firmemente no pecar más y evitar las ocasiones próximas de pecado. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>10. Oración de San Francisco</h3>
+            <p class="prayer-text">Señor, hazme un instrumento de tu paz. Donde haya odio, siembre yo amor; donde haya injuria, perdón; donde haya duda, fe; donde haya desesperación, esperanza; donde haya sombras, luz; donde haya tristeza, alegría. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>11. Alma de Cristo</h3>
+            <p class="prayer-text">Alma de Cristo, santifícame. Cuerpo de Cristo, sálvame. Sangre de Cristo, embriágame. Agua del costado de Cristo, lávame. Pasión de Cristo, confórtame. ¡Oh, buen Jesús!, óyeme. Dentro de tus llagas, escóndeme. No permitas que me aparte de Ti. Del maligno enemigo, defiéndeme. En la hora de mi muerte, llámame. Y mándame ir a Ti. Para que con tus santos te alabe. Por los siglos de los siglos. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>12. Consagración a la Virgen</h3>
+            <p class="prayer-text">¡Oh Señora mía! ¡Oh Madre mía! Yo me ofrezco enteramente a ti y, en prueba de mi filial afecto, te consagro en este día, mis ojos, mis oídos, mi lengua, mi corazón; en una palabra, todo mi ser. Ya que soy todo tuyo Oh Madre de bondad, guárdame y defiéndeme como a pertenencia y posesión tuya. Amén.</p>
+        </div>
+
+        <div class="prayer-card">
+            <h3>13. Dulce Madre</h3>
+            <p class="prayer-text">Dulce Madre, no te alejes, tu vista de mí no apartes. Ven conmigo a todas partes y solo nunca me dejes. Ya que me proteges tanto como verdadera Madre, haz que me bendiga el Padre, el Hijo y el Espíritu Santo. Amén.</p>
+        </div>
+
+        <div class="prayer-card special-prayer">
+            <h3 style="color: #8b0000;">14. Oración de Absolución</h3>
+            <p class="prayer-text" style="font-weight: bold;">Dios, Padre de misericordia, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz. 
+            
+            Y yo te absuelvo de tus pecados en el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p>
+        </div>
+    </div>
+</div>
+
+<div id="guia_pastoral" class="section">
+    <style>
+        .pastoral-ledger {
+            background-color: #fdfaf3;
+            background-image: radial-gradient(#f3e9d2 1px, transparent 1px);
+            background-size: 20px 20px;
+            padding: 50px;
+            border: 2px solid #d4af37;
+            border-radius: 5px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.1);
+            font-family: 'Georgia', serif;
+            color: #1a1a1a;
+            max-width: 950px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .pastoral-header {
+            text-align: center;
+            color: #8b0000;
+            font-variant: small-caps;
+            letter-spacing: 3px;
+            border-bottom: 2px double #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+
+        .pastoral-subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .ritual-title {
+            color: #8b0000;
+            font-size: 1.6rem;
+            border-bottom: 1px solid #d4af37;
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+        }
+
+        .rubric {
+            color: #c53030;
+            font-style: italic;
+            font-size: 0.85rem;
+            display: block;
+            margin: 20px 0 10px 0;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .priest-voice {
+            font-weight: 800;
+            font-size: 1.25rem;
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #8b0000;
+        }
+
+        .people-voice {
+            font-weight: 400;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 15px;
+            padding-left: 15px;
+        }
+
+        .english-translation {
+            display: block;
+            font-size: 0.9rem;
+            color: #5a6a7e;
+            font-weight: 400;
+            font-style: italic;
+            margin-top: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sacred-box {
+            background: rgba(212, 175, 55, 0.08);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .absolution-text {
+            font-size: 1.3rem;
+            text-align: center;
+            color: #8b0000;
+            font-weight: 800;
+            line-height: 1.8;
+            display: block;
+            padding: 15px;
+        }
+    </style>
+
+    <div class="pastoral-ledger">
+        <h1 class="pastoral-header">Guía Pastoral</h1>
+        
+        <h2 class="ritual-title">I. El Sacramento de la Reconciliación (Confesión)</h2>
+        <p class="pastoral-subtitle">El encuentro en el confesonario se centra en la misericordia y la restauración del fiel.</p>
+        
+        <span class="rubric">Saludo Inicial</span>
+        <span class="priest-voice">
+            "Ave María Purísima"
+            <span class="english-translation">Hail Mary Most Pure</span>
+        </span>
+        <span class="people-voice">
+            "Sin pecado concebida"
+            <span class="english-translation">Conceived without sin</span>
+        </span>
+
+        <span class="rubric">Examen</span>
+        <span class="priest-voice">
+            "¿Cuánto tiempo hace de tu última confesión?"
+            <span class="english-translation">How long has it been since your last confession?</span>
+        </span>
+
+        <span class="rubric">Fórmula de la Absolución</span>
+        <div class="sacred-box">
+            <span class="people-voice" style="padding-left: 0; text-align: justify;">
+                "Dios, Padre de misericordia, que reconcilió consigo al mundo por la muerte y la resurrección de su Hijo y derramó el Espíritu Santo para la remisión de los pecados, te conceda, por el ministerio de la Iglesia, el perdón y la paz."
+                <span class="english-translation">God, the Father of mercies, through the death and resurrection of his Son has reconciled the world to himself and sent the Holy Spirit among us for the forgiveness of sins; through the ministry of the Church may God give you pardon and peace.</span>
+            </span>
+            <br>
+            <span class="absolution-text">
+                "Y YO TE ABSUELVO DE TUS PECADOS EN EL NOMBRE DEL PADRE, Y DEL HIJO, Y DEL ESPÍRITU SANTO."
+                <span class="english-translation" style="text-align: center;">AND I ABSOLVE YOU FROM YOUR SINS IN THE NAME OF THE FATHER, AND OF THE SON, AND OF THE HOLY SPIRIT.</span>
+            </span>
+        </div>
+        <span class="people-voice">
+            Amén.
+            <span class="english-translation">Amen.</span>
+        </span>
+
+        <h2 class="ritual-title">II. El Rito del Bautismo</h2>
+        <p class="pastoral-subtitle">Fórmulas y rúbricas para la administración del sacramento de la iniciación cristiana.</p>
+
+        <span class="rubric">Recepción y pregunta inicial:</span>
+        <span class="priest-voice">
+            "¿Qué nombre han elegido para este niño/a?"
+            <span class="english-translation">What name have you given this child?</span>
+        </span>
+        <span class="priest-voice">
+            "¿Qué piden a la Iglesia de Dios para (Nombre)?"
+            <span class="english-translation">What do you ask of God's Church for (Name)?</span>
+        </span>
+
+        <span class="rubric">Signación (En la frente del niño):</span>
+        <span class="priest-voice">
+            "(Nombre), la comunidad cristiana te recibe con gran alegría. En su nombre, yo te signo con la señal de Cristo Salvador."
+            <span class="english-translation">(Name), the Christian community welcomes you with great joy. In its name, I claim you for Christ our Savior by the sign of his cross.</span>
+        </span>
+
+        <span class="rubric">Óleo de los Catecúmenos (En el pecho):</span>
+        <span class="priest-voice">
+            "Para que el poder de Cristo Salvador te fortalezca, te ungimos con este óleo de salvación."
+            <span class="english-translation">We anoint you with the oil of salvation in the name of Christ our Savior; may He strengthen you with his power.</span>
+        </span>
+
+        <span class="rubric">Fórmula Esencial (Momento de derramar el agua):</span>
+        <div class="sacred-box">
+            <span class="absolution-text">
+                "(NOMBRE), YO TE BAUTIZO EN EL NOMBRE DEL PADRE, Y DEL HIJO, Y DEL ESPÍRITU SANTO."
+                <span class="english-translation" style="text-align: center;">(NAME), I BAPTIZE YOU IN THE NAME OF THE FATHER, AND OF THE SON, AND OF THE HOLY SPIRIT.</span>
+            </span>
+        </div>
+
+        <span class="rubric">Crismación (En la coronilla con el Santo Crisma):</span>
+        <span class="priest-voice">
+            "Dios todopoderoso te consagre con el crisma de la salvación, para que entres a formar parte de su pueblo y seas para siempre miembro de Cristo."
+            <span class="english-translation">God the Father of our Lord Jesus Christ has freed you from sin... He now anoints you with the chrism of salvation.</span>
+        </span>
+
+        <span class="rubric">Entrega de la Luz (Encendido del cirio):</span>
+        <span class="priest-voice">
+            "Recibid la luz de Cristo."
+            <span class="english-translation">Receive the light of Christ.</span>
+        </span>
+        <span class="priest-voice">
+            "A vosotros, padres y padrinos, se os confía acrecentar esta luz."
+            <span class="english-translation">Parents and godparents, this light is entrusted to you to be kept burning brightly.</span>
+        </span>
+
+        <h2 class="ritual-title">III. Pastoral de la Salud (Visita a los enfermos)</h2>
+        <p class="pastoral-subtitle">Este ministerio ofrece consuelo espiritual y fortaleza física a través de la presencia de Cristo.</p>
+
+        <span class="rubric">Diálogo de Consuelo</span>
+        <span class="priest-voice">
+            "¿Desea usted recibir hoy la Sagrada Comunión?"
+            <span class="english-translation">Do you wish to receive Holy Communion today?</span>
+        </span>
+        <span class="priest-voice">
+            "¿Está usted tranquilo/a o tiene alguna preocupación en su corazón?"
+            <span class="english-translation">Are you at peace or do you have any worries in your heart?</span>
+        </span>
+
+        <span class="rubric">Fórmula de la Unción de los Enfermos</span>
+        <span class="priest-voice">
+            "Por esta santa unción y por su bondadosa misericordia, te ayude el Señor con la gracia del Espíritu Santo."
+            <span class="english-translation">Through this holy anointing may the Lord in his love and mercy help you with the grace of the Holy Spirit.</span>
+        </span>
+
+        <span class="rubric">Oración de Sanación</span>
+        <span class="priest-voice">
+            "Para que, libre de tus pecados, te conceda la salvación y te conforte en tu enfermedad. Amén."
+            <span class="english-translation">May the Lord who frees you from sin save you and raise you up. Amen.</span>
+        </span>
+
+        <h2 class="ritual-title">IV. Bendiciones Generales</h2>
+
+        <span class="rubric">Bendición Final</span>
+        <span class="priest-voice">
+            "La bendición de Dios todopoderoso, Padre, Hijo y Espíritu Santo, descienda sobre vosotros."
+            <span class="english-translation">May almighty God bless you, the Father, and the Son, and the Holy Spirit.</span>
+        </span>
+
+        <span class="rubric">Despedida</span>
+        <span class="priest-voice">
+            "Podéis ir en paz."
+            <span class="english-translation">Go in peace.</span>
+        </span>
+        <span class="people-voice">
+            "Demos gracias a Dios."
+            <span class="english-translation">Thanks be to God.</span>
+        </span>
+    </div>
+</div>
+
+<div id="print_console" class="section">
+    <h1 style="color: var(--dark-red); font-size: 2.5rem;">21. Centro de Impresión</h1>
+    <p class="subtitle">Seleccione los temas para generar el material de estudio del Padre Edal.</p>
+    
+    <style>
+        /* ESTILOS PARA LA PANTALLA */
+        .print-card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 15px; 
+            border: 1px solid var(--border); 
+            max-width: 750px; 
+            margin: 0 auto; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+        }
+        .print-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px; 
+            margin-top: 20px;
+        }
+        .print-option { 
+            display: flex; 
+            align-items: center; 
+            padding: 10px; 
+            border-bottom: 1px solid #f1f5f9; 
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .print-option:hover { background: #f8fafc; }
+        .print-option input { margin-right: 12px; width: 18px; height: 18px; cursor: pointer; }
+        .print-btn { 
+            background: #059669; 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            border-radius: 8px; 
+            width: 100%; 
+            margin-top: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            transition: all 0.3s ease;
+        }
+        .print-btn:hover { background: #047857; transform: translateY(-2px); }
+
+        /* REGLAS DE IMPRESIÓN REFORZADAS CON LETRA REDUCIDA */
+        @media print {
+            /* 1. Ocultar contenido web original */
+            body > *:not(#print_area) { display: none !important; }
+
+            /* 2. Mostrar área de impresión */
+            #print_area, #print_area * { 
+                display: block !important; 
+                visibility: visible !important; 
+            }
+
+            #print_area { 
+                position: absolute; 
+                left: 0; 
+                top: 0; 
+                width: 100%; 
+                margin: 0; 
+                padding: 0;
+                /* REDUCCIÓN DE LETRA BASE */
+                font-size: 10pt !important; 
+                line-height: 1.3 !important;
+                color: black !important;
+            }
+
+            /* 3. Ajustes de títulos y secciones en papel */
+            #print_area h2 { font-size: 15pt !important; margin-top: 15px !important; margin-bottom: 10px !important; }
+            #print_area h3 { font-size: 13pt !important; }
+            
+            /* 4. Ajustes para textos litúrgicos y diálogos */
+            #print_area .priest-voice, 
+            #print_area .people-voice { 
+                font-size: 10.5pt !important; 
+                margin-bottom: 3px !important;
+                padding-left: 10px !important;
+            }
+            
+            #print_area .english-translation, 
+            #print_area .eng-sub { 
+                font-size: 8.5pt !important; 
+                color: #444 !important;
+                font-style: italic !important;
+            }
+
+            #print_area .words-of-jesus { 
+                font-size: 11.5pt !important; 
+                padding: 8px !important; 
+                margin: 10px 0 !important; 
+            }
+
+            #print_area .sacred-box, 
+            #print_area .prayer-block,
+            #print_area .pastoral-ledger { 
+                padding: 12px !important; 
+                margin: 10px 0 !important;
+                border: 1px solid #ddd !important;
+            }
+
+            /* 5. Control de saltos de página */
+            .section { 
+                page-break-inside: auto;
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+
+    <div class="print-card">
+        <div id="selection-list" class="print-grid">
+            <div class="print-option"><input type="checkbox" value="abc"><label>2. Abecedario</label></div>
+            <div class="print-option"><input type="checkbox" value="combinations"><label>3. Combinaciones</label></div>
+            <div class="print-option"><input type="checkbox" value="numbers"><label>4. Números</label></div>
+            <div class="print-option"><input type="checkbox" value="pronombres"><label>5. Pronombres</label></div>
+            <div class="print-option"><input type="checkbox" value="articulos"><label>6. Artículos</label></div>
+            <div class="print-option"><input type="checkbox" value="vocabulario"><label>7. Vocabulario</label></div>
+            <div class="print-option"><input type="checkbox" value="conjugacion"><label>8. Conjugación</label></div>
+            <div class="print-option"><input type="checkbox" value="tiempo"><label>9. El Tiempo</label></div>
+            <div class="print-option"><input type="checkbox" value="adjetivos"><label>10. Adjetivos</label></div>
+            <div class="print-option"><input type="checkbox" value="preposiciones"><label>11. Preposiciones</label></div>
+            <div class="print-option"><input type="checkbox" value="frases"><label>12. Frases Comunes</label></div>
+            <div class="print-option"><input type="checkbox" value="tenses"><label>13. Los Tiempos</label></div>
+            <div class="print-option"><input type="checkbox" value="irregulares"><label>14. Verbos Irregulares</label></div>
+            <div class="print-option"><input type="checkbox" value="hayque"><label>15. Hay Que</label></div>
+            <div class="print-option"><input type="checkbox" value="puedeque"><label>16. Puede que</label></div>
+            <div class="print-option"><input type="checkbox" value="conectores"><label>17. Conectores</label></div>
+            <div class="print-option"><input type="checkbox" value="misa"><label>18. La Santa Misa</label></div>
+            <div class="print-option"><input type="checkbox" value="oraciones"><label>19. Oraciones Básicas</label></div>
+            <div class="print-option"><input type="checkbox" value="guia_pastoral"><label>20. Guía Pastoral</label></div>
+        </div>
+        
+        <button class="print-btn" onclick="generatePrint()">Imprimir Selección</button>
+    </div>
+    
+    <div id="print_area" style="display: none;"></div>
+</div>
+
+    <script>
+	const vocabData = {
+    "1. Católico": [["Misa", "Mass"], ["Iglesia", "Church"], ["Altar", "Altar"], ["Oración", "Prayer"], ["Biblia", "Bible"], ["Cruz", "Cross"], ["Sacerdote", "Priest"], ["Santo", "Saint"], ["Sacramento", "Sacrament"], ["Bautizo", "Baptism"], ["Fe", "Faith"], ["Pecado", "Sin"], ["Perdón", "Forgiveness"], ["Dios", "God"], ["Virgen", "Virgin"], ["Ángel", "Angel"], ["Cielo", "Heaven"], ["Espíritu", "Spirit"], ["Rosario", "Rosary"], ["Cáliz", "Chalice"], ["Sagrario", "Tabernacle"], ["Capilla", "Chapel"], ["Bendición", "Blessing"], ["Parroquia", "Parish"], ["Evangelio", "Gospel"]],
+    "2. Cuerpo Humano": [["Cabeza", "Head"], ["Pelo", "Hair"], ["Cara", "Face"], ["Ojo", "Eye"], ["Nariz", "Nose"], ["Boca", "Mouth"], ["Oreja", "Ear"], ["Cuello", "Neck"], ["Hombro", "Shoulder"], ["Brazo", "Arm"], ["Codo", "Elbow"], ["Mano", "Hand"], ["Dedo", "Finger"], ["Uña", "Nail"], ["Pecho", "Chest"], ["Espalda", "Back"], ["Corazón", "Heart"], ["Estómago", "Stomach"], ["Cintura", "Waist"], ["Pierna", "Leg"], ["Rodilla", "Knee"], ["Tobillo", "Ankle"], ["Pie", "Foot"], ["Sangre", "Blood"], ["Hueso", "Bone"]],
+    "3. Comida": [["Pan", "Bread"], ["Agua", "Water"], ["Arroz", "Rice"], ["Frijoles", "Beans"], ["Carne", "Meat"], ["Pollo", "Chicken"], ["Pescado", "Fish"], ["Huevo", "Egg"], ["Leche", "Milk"], ["Queso", "Cheese"], ["Fruta", "Fruit"], ["Manzana", "Apple"], ["Banano", "Banana"], ["Verdura", "Vegetable"], ["Papa", "Potato"], ["Tomate", "Tomato"], ["Cebolla", "Onion"], ["Sal", "Salt"], ["Azúcar", "Sugar"], ["Café", "Coffee"], ["Té", "Tea"], ["Jugo", "Juice"], ["Sopa", "Soup"], ["Aceite", "Oil"], ["Mantequilla", "Butter"]],
+    "4. Familia": [["Padre", "Father"], ["Madre", "Mother"], ["Hijo", "Son"], ["Hija", "Daughter"], ["Hermano", "Brother"], ["Hermana", "Sister"], ["Abuelo", "Grandfather"], ["Abuela", "Grandmother"], ["Nieto", "Grandson"], ["Nieta", "Granddaughter"], ["Tío", "Uncle"], ["Tía", "Aunt"], ["Primo", "Cousin"], ["Prima", "Cousin (f)"], ["Sobrino", "Nephew"], ["Sobrina", "Niece"], ["Esposo", "Husband"], ["Esposa", "Wife"], ["Suegro", "Father-in-law"], ["Suegra", "Mother-in-law"], ["Cuñado", "Brother-in-law"], ["Cuñada", "Sister-in-law"], ["Padrino", "Godfather"], ["Madrina", "Godmother"], ["Bebé", "Baby"]],
+    "5. Animales": [["Perro", "Dog"], ["Gato", "Cat"], ["Caballo", "Horse"], ["Vaca", "Cow"], ["Cerdo", "Pig"], ["Oveja", "Sheep"], ["Cabra", "Goat"], ["Pollo", "Chicken"], ["Gallo", "Rooster"], ["Gallina", "Hen"], ["Pájaro", "Bird"], ["Paloma", "Dove"], ["Pez", "Fish"], ["Tortuga", "Turtle"], ["Conejo", "Rabbit"], ["Ratón", "Mouse"], ["León", "Lion"], ["Tigre", "Tiger"], ["Elefante", "Elephant"], ["Mono", "Monkey"], ["Serpiente", "Snake"], ["Araña", "Spider"], ["Abeja", "Bee"], ["Mosca", "Fly"], ["Mariposa", "Butterfly"]],
+    "6. Ropa": [["Camisa", "Shirt"], ["Camiseta", "T-shirt"], ["Pantalón", "Pants"], ["Vestido", "Dress"], ["Falda", "Skirt"], ["Chaqueta", "Jacket"], ["Abrigo", "Coat"], ["Suéter", "Sweater"], ["Ropa interior", "Underwear"], ["Calcetines", "Socks"], ["Zapatos", "Shoes"], ["Botas", "Boots"], ["Sandalias", "Sandals"], ["Sombrero", "Hat"], ["Gorra", "Cap"], ["Guantes", "Gloves"], ["Bufanda", "Scarf"], ["Cinturón", "Belt"], ["Corbata", "Tie"], ["Reloj", "Watch"], ["Gafas", "Glasses"], ["Bolso", "Bag"], ["Cartera", "Wallet"], ["Joya", "Jewelry"], ["Paraguas", "Umbrella"]],
+    "7. Clima": [["Sol", "Sun"], ["Luna", "Moon"], ["Estrella", "Star"], ["Cielo", "Sky"], ["Nube", "Cloud"], ["Lluvia", "Rain"], ["Nieve", "Snow"], ["Viento", "Wind"], ["Tormenta", "Storm"], ["Trueno", "Thunder"], ["Calor", "Heat"], ["Frío", "Cold"], ["Niebla", "Fog"], ["Humedad", "Humidity"], ["Día", "Day"], ["Noche", "Night"], ["Tarde", "Afternoon"], ["Mañana", "Morning"], ["Semana", "Week"], ["Mes", "Month"], ["Año", "Year"], ["Hora", "Hour"], ["Minuto", "Minute"], ["Segundo", "Second"], ["Estación", "Season"]],
+    "8. Emociones": [["Felicidad", "Happiness"], ["Tristeza", "Sadness"], ["Enojo", "Anger"], ["Miedo", "Fear"], ["Sorpresa", "Surprise"], ["Amor", "Love"], ["Odio", "Hate"], ["Paz", "Peace"], ["Esperanza", "Hope"], ["Vergüenza", "Shame"], ["Celos", "Jealousy"], ["Orgullo", "Pride"], ["Cansancio", "Tiredness"], ["Hambre", "Hunger"], ["Sed", "Thirst"], ["Sueño", "Sleepiness"], ["Calma", "Calm"], ["Ansiedad", "Anxiety"], ["Dolor", "Pain"], ["Salud", "Health"], ["Enfermedad", "Sickness"], ["Fuerza", "Strength"], ["Debilidad", "Weakness"], ["Risa", "Laughter"], ["Llanto", "Crying"]],
+    "9. Profesiones": [["Doctor", "Doctor"], ["Enfermero", "Nurse"], ["Profesor", "Teacher"], ["Estudiante", "Student"], ["Ingeniero", "Engineer"], ["Arquitecto", "Architect"], ["Abogado", "Lawyer"], ["Policía", "Police"], ["Bombero", "Firefighter"], ["Soldado", "Soldier"], ["Carpintero", "Carpenter"], ["Albañil", "Mason"], ["Electricista", "Electrician"], ["Mecánico", "Mechanic"], ["Conductor", "Driver"], ["Piloto", "Pilot"], ["Cocinero", "Cook"], ["Mesero", "Waiter"], ["Agricultor", "Farmer"], ["Pescador", "Fisherman"], ["Artista", "Artist"], ["Músico", "Musician"], ["Periodista", "Journalist"], ["Dentista", "Dentist"], ["Secretario", "Secretary"]],
+    "10. Herramientas": [["Casa", "House"], ["Puerta", "Door"], ["Ventana", "Window"], ["Pared", "Wall"], ["Techo", "Roof"], ["Piso", "Floor"], ["Llave", "Key"], ["Mesa", "Table"], ["Silla", "Chair"], ["Sofá", "Sofa"], ["Cama", "Bed"], ["Espejo", "Mirror"], ["Lámpara", "Lamp"], ["Martillo", "Hammer"], ["Clavo", "Nail"], ["Tornillo", "Screw"], ["Sierra", "Saw"], ["Alicates", "Pliers"], ["Tijeras", "Scissors"], ["Escoba", "Broom"], ["Cubo", "Bucket"], ["Pala", "Shovel"], ["Manguera", "Hose"], ["Escalera", "Ladder"], ["Reloj", "Clock"]],
+    "11. Naturaleza": [["Bosque", "Forest"], ["Río", "River"], ["Montaña", "Mountain"], ["Mar", "Sea"], ["Playa", "Beach"], ["Árbol", "Tree"], ["Flor", "Flower"], ["Pasto", "Grass"], ["Desierto", "Desert"], ["Lago", "Lake"], ["Selva", "Jungle"], ["Volcán", "Volcano"], ["Isla", "Island"], ["Campo", "Field"], ["Piedra", "Stone"], ["Arena", "Sand"], ["Hielo", "Ice"], ["Valle", "Valley"], ["Cascada", "Waterfall"], ["Parque", "Park"], ["Pueblo", "Town"], ["Ciudad", "City"], ["Camino", "Path"], ["Puente", "Bridge"], ["Edificio", "Building"]],
+    "Verbos -AR": [["Hablar", "To speak"], ["Cantar", "To sing"], ["Bailar", "To dance"], ["Caminar", "To walk"], ["Trabajar", "To work"], ["Estudiar", "To study"], ["Orar", "To pray"], ["Amar", "To love"], ["Ayudar", "To help"], ["Buscar", "To look for"], ["Comprar", "To buy"], ["Cocinar", "To cook"], ["Escuchar", "To listen"], ["Mirar", "To look"], ["Llamar", "To call"], ["Llegar", "To arrive"], ["Llevar", "To carry"], ["Necesitar", "To need"], ["Pagar", "To pay"], ["Pensar", "To think"], ["Preguntar", "To ask"], ["Tomar", "To take"], ["Viajar", "To travel"], ["Almorzar", "To have lunch"], ["Cenar", "To have dinner"], ["Desayunar", "To have breakfast"], ["Descansar", "To rest"], ["Dibujar", "To draw"], ["Enseñar", "To teach"], ["Entrar", "To enter"], ["Esperar", "To wait"], ["Explicar", "To explain"], ["Ganar", "To win"], ["Habitar", "To inhabit"], ["Lavar", "To wash"], ["Limpiar", "To clean"], ["Mandar", "To send"], ["Nadar", "To swim"], ["Olvidar", "To forget"], ["Parar", "To stop"], ["Pasar", "To pass"], ["Pintar", "To paint"], ["Practicar", "To practice"], ["Preparar", "To prepare"], ["Regresar", "To return"], ["Saludar", "To greet"], ["Tocar", "To touch"], ["Usar", "To use"], ["Visitar", "To visit"], ["Saltar", "To jump"]],
+    "Verbos -ER": [["Comer", "To eat"], ["Beber", "To drink"], ["Leer", "To read"], ["Correr", "To run"], ["Aprender", "To learn"], ["Creer", "To believe"], ["Deber", "To owe"], ["Entender", "To understand"], ["Hacer", "To do"], ["Mover", "To move"], ["Poder", "To be able"], ["Poner", "To put"], ["Querer", "To want"], ["Saber", "To know"], ["Tener", "To have"], ["Traer", "To bring"], ["Valer", "To be worth"], ["Vender", "To sell"], ["Ver", "To see"], ["Volver", "To return"], ["Absorber", "To absorb"], ["Aparecer", "To appear"], ["Arder", "To burn"], ["Barrer", "To sweep"], ["Caber", "To fit"], ["Caer", "To fall"], ["Ceder", "To yield"], ["Cocer", "To cook"], ["Cometer", "To commit"], ["Conocer", "To know"], ["Corromper", "To corrupt"], ["Coser", "To sew"], ["Crecer", "To grow"], ["Depender", "To depend"], ["Deshacer", "To undo"], ["Detener", "To stop"], ["Envolver", "To wrap"], ["Esconder", "To hide"], ["Exceder", "To exceed"], ["Lamer", "To lick"], ["Merecer", "To deserve"], ["Nacer", "To be born"], ["Ofrecer", "To offer"], ["Padecer", "To suffer"], ["Parecer", "To seem"], ["Perder", "To lose"], ["Prometer", "To promise"], ["Recoger", "To pick up"], ["Responder", "To answer"], ["Tejer", "To knit"]],
+    "Verbos -IR": [["Vivir", "To live"], ["Escribir", "To write"], ["Dormir", "To sleep"], ["Abrir", "To open"], ["Salir", "To exit"], ["Subir", "To go up"], ["Asistir", "To attend"], ["Compartir", "To share"], ["Decir", "To say"], ["Elegir", "To choose"], ["Existir", "To exist"], ["Ir", "To go"], ["Mentir", "To lie"], ["Morir", "To die"], ["Oír", "To hear"], ["Pedir", "To ask for"], ["Preferir", "To prefer"], ["Reír", "To laugh"], ["Repetir", "To repeat"], ["Sentir", "To feel"], ["Servir", "To serve"], ["Sonreír", "To smile"], ["Sugerir", "To suggest"], ["Venir", "To come"], ["Aburrir", "To bore"], ["Admitir", "To admit"], ["Advertir", "To warn"], ["Añadir", "To add"], ["Batir", "To whisk"], ["Combatir", "To fight"], ["Conducir", "To drive"], ["Consentir", "To consent"], ["Consistir", "To consist"], ["Construir", "To build"], ["Corregir", "To correct"], ["Cubrir", "To cover"], ["Definir", "To define"], ["Describir", "To describe"], ["Discutir", "To discuss"], ["Distinguir", "To distinguish"], ["Dividir", "To divide"], ["Exigir", "To demand"], ["Herir", "To hurt"], ["Imprimir", "To print"], ["Incluir", "To include"], ["Insistir", "To insist"], ["Medir", "To measure"], ["Prohibir", "To prohibit"], ["Recibir", "To receive"], ["Unir", "To unite"]]
+};
+	function updateVocab(cat, btn) {
+    document.getElementById('v-title').innerText = cat;
+    const list = document.getElementById('v-list');
+    list.innerHTML = vocabData[cat].map(w => `
+        <div style="background:white; padding:10px; border:1px solid #e2e8f0; border-radius:8px; display:flex; justify-content:space-between;">
+            <b style="color:var(--primary)">${w[0]}</b>
+            <span style="color:#64748b; font-size:0.9rem;">${w[1]}</span>
+        </div>
+    `).join('');
+    if(btn) {
+        document.querySelectorAll('.vocab-btn').forEach(b => {
+            b.style.background = 'none';
+            b.style.color = 'black';
+        });
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'white';
+    }
+}
+
+function initVocab() {
+    const menu = document.getElementById('v-menu');
+    Object.keys(vocabData).forEach((cat, idx) => {
+        const b = document.createElement('button');
+        b.className = 'vocab-btn';
+        b.innerText = cat;
+        b.style = "width:100%; text-align:left; padding:10px; margin-bottom:5px; border:none; border-radius:6px; cursor:pointer;";
+        b.onclick = () => updateVocab(cat, b);
+        menu.appendChild(b);
+        if(idx === 0) updateVocab(cat, b);
+    });
+}
+        const countries = [
+            {n: "España", f: "🇪🇸"}, {n: "México", f: "🇲🇽"}, {n: "Colombia", f: "🇨🇴"}, {n: "Argentina", f: "🇦🇷"},
+            {n: "Perú", f: "🇵🇪"}, {n: "Venezuela", f: "🇻🇪"}, {n: "Chile", f: "🇨🇱"}, {n: "Guatemala", f: "🇬🇹"},
+            {n: "Ecuador", f: "🇪🇨"}, {n: "Cuba", f: "🇨🇺"}, {n: "Bolivia", f: "🇧🇴"}, {n: "Rep. Dominicana", f: "🇩🇴"},
+            {n: "Honduras", f: "🇭🇳"}, {n: "Paraguay", f: "🇵🇾"}, {n: "El Salvador", f: "🇸🇻"}, {n: "Nicaragua", f: "🇳🇮"},
+            {n: "Costa Rica", f: "🇨🇷"}, {n: "Panamá", f: "🇵🇦"}, {n: "Uruguay", f: "🇺🇾"}, {n: "Puerto Rico", f: "🇵🇷"},
+            {n: "Guinea Eq.", f: "🇬🇶"}
+        ];
+
+        const abcData = [
+            {l: "A", e: "Avión"}, {l: "B", e: "Burro"}, {l: "C", e: "Casa"}, {l: "CH", e: "Chico"},
+            {l: "D", e: "Dedo"}, {l: "E", e: "Elefante"}, {l: "F", e: "Flor"}, {l: "G", e: "Gato"},
+            {l: "H", e: "Helado"}, {l: "I", e: "Isla"}, {l: "J", e: "Jirafa"}, {l: "K", e: "Kiwi"},
+            {l: "L", e: "Libro"}, {l: "LL", e: "Llave"}, {l: "M", e: "Mano"}, {l: "N", e: "Nido"},
+            {l: "Ñ", e: "Niño"}, {l: "O", e: "Ojo"}, {l: "P", e: "Pan"}, {l: "Q", e: "Queso"},
+            {l: "R", e: "Rosa"}, {l: "S", e: "Sol"}, {l: "T", e: "Taza"}, {l: "U", e: "Uva"},
+            {l: "V", e: "Vaso"}, {l: "W", e: "Web"}, {l: "X", e: "Xilófono"}, {l: "Y", e: "Yate"}, {l: "Z", e: "Zumo"}
+        ];
+
+        const comboData = [
+            { t: "La letra CH", d: "Sonido fuerte y seco. Diferente a la 'SH' inglesa.", e: "Chico, Chocolate" },
+            { t: "La letra H (Muda)", d: "No tiene sonido. Siempre es silenciosa.", e: "Hola, Huevo" },
+            { t: "C + A, O, U", d: "Sonido fuerte como 'K'.", e: "Casa, Coche" },
+            { t: "C + E, I", d: "Sonido suave.", e: "Cena, Cielo" },
+            { t: "G + A, O, U", d: "Sonido suave.", e: "Gato, Goma" },
+            { t: "G + E, I", d: "Sonido fuerte (como 'J').", e: "Gente, Girasol" },
+            { t: "GUE / GUI", d: "La 'U' es muda.", e: "Guerra, Guitarra" },
+            { t: "GÜE / GÜI", d: "La 'U' sí suena (diéresis).", e: "Pingüino, Cigüeña" },
+            { t: "La R inicial / RR", d: "Sonido vibrante fuerte.", e: "Perro, Ratón" },
+            { t: "La letra Ñ", d: "Sonido nasal único del español.", e: "Niño, España" },
+            { t: "QUE / QUI", d: "La 'U' es muda.", e: "Queso, Quince" }
+        ];
+
+        function numeroALetras(n) {
+            const unidades = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
+            const especiales = {10:'diez', 11:'once', 12:'doce', 13:'trece', 14:'catorce', 15:'quince', 20:'veinte'};
+            if (especiales[n]) return especiales[n];
+            if (n < 10) return unidades[n];
+            if (n > 15 && n < 20) return 'dieci' + unidades[n%10];
+            if (n > 20 && n < 30) return 'veinti' + unidades[n%10];
+            const decenas = ['', 'diez', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa', 'cien'];
+            if (n % 10 === 0) return decenas[n/10];
+            return decenas[Math.floor(n/10)] + ' y ' + unidades[n%10];
+        }
+
+        function init() {
+            const countryGrid = document.getElementById('country-list');
+            countries.forEach(c => {
+                countryGrid.innerHTML += `<div class="country-card"><span class="flag">${c.f}</span><span>${c.n}</span></div>`;
+            });
+
+            const abcGrid = document.getElementById('abc-grid');
+            abcData.forEach(i => {
+                // Modified: Letters in Sky Blue h3, Word in separate paragraph
+                abcGrid.innerHTML += `<div class="card"><h3 class="abc-letter">${i.l}</h3><p class="abc-word">${i.e}</p></div>`;
+            });
+
+            const numGrid = document.getElementById('num-grid');
+            for(let i = 1; i <= 100; i++) {
+                // Modified: Words are bigger and purple
+                numGrid.innerHTML += `<div class="tile"><h4>${i}</h4><p class="num-text">${numeroALetras(i)}</p></div>`;
+            }
+
+            const comboGrid = document.getElementById('combo-grid');
+            comboData.forEach(c => {
+                comboGrid.innerHTML += `<div class="combo-card"><h3>${c.t}</h3><p>${c.d}</p><div class="example">Ejemplos: ${c.e}</div></div>`;
+            });
+        }
+
+        function showSection(id, el) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+	    window.scrollTo(0, 0);
+        }
+
+function generatePrint() {
+    const printArea = document.getElementById('print_area');
+    printArea.innerHTML = ''; // Limpiar el área antes de cada uso
+    
+    const checkboxes = document.querySelectorAll('#selection-list input[type="checkbox"]:checked');
+    
+    if (checkboxes.length === 0) {
+        alert("Por favor, seleccione al menos una sección para imprimir.");
+        return;
+    }
+
+    // Movemos el área de impresión a la raíz del body para evitar conflictos de CSS
+    document.body.appendChild(printArea);
+    printArea.style.display = 'block';
+
+    checkboxes.forEach((cb, index) => {
+        const sectionId = cb.value;
+        const original = document.getElementById(sectionId);
+        
+        if (original) {
+            // Clonamos la sección seleccionada
+            const clone = original.cloneNode(true);
+            clone.style.display = 'block';
+            clone.style.opacity = '1';
+            
+            // Creamos una cabecera profesional para cada página
+            const header = document.createElement('div');
+            header.innerHTML = `
+                <div style="text-align: center; border-bottom: 2px solid #d4af37; margin-bottom: 20px; padding-bottom: 10px;">
+                    <h2 style="color: #8b0000; font-family: 'Georgia', serif; margin: 0; font-size: 20pt;">Material de Apoyo - Padre Edal</h2>
+                    <small style="color: #666; font-family: sans-serif;">Formación Pastoral en Español</small>
+                </div>`;
+            
+            printArea.appendChild(header);
+            printArea.appendChild(clone);
+            
+            // Si NO es el último elemento, insertamos un salto de página forzado
+            if (index < checkboxes.length - 1) {
+                const pageBreak = document.createElement('div');
+                pageBreak.style.height = "2px";
+                pageBreak.style.pageBreakAfter = "always";
+                printArea.appendChild(pageBreak);
+            }
+        } else {
+            console.error("No se encontró la sección con el ID: " + sectionId);
+        }
+    });
+
+    // Pequeña espera de 600ms para asegurar que el navegador cargue el contenido clonado
+    setTimeout(() => {
+        window.print();
+        // Ocultamos el área después de imprimir para que no interfiera con la vista web
+        printArea.style.display = 'none';
+    }, 600);
+}
+
+	init();
+	initVocab();
+    </script>
+</body>
+</html>
